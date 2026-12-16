@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "zeroclick": {
+      "command": "uv",
+      "args": ["run", "--directory", ".", "zeroclick-mcp"]
+    }
+  }
+}

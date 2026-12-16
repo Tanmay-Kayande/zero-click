@@ -1,0 +1,54 @@
+[project]
+name = "zeroclick"
+version = "0.1.0"
+description = "Windows voice-and-point co-worker: UIA control layer exposed over MCP"
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "Tanmay-Kayande" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2.3.0",
+    "numpy>=2.4.6",
+    "rapidfuzz>=3.14.7",
+    "sherpa-onnx>=2.0.4",
+    "sounddevice>=0.5.6",
+    "uiautomation>=2.0.29",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.28,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[project.scripts]
+zeroclick-mcp = "zeroclick.server:main"
+zeroclick-voice = "zeroclick.voice:main"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["uiautomation", "uiautomation.*", "sherpa_onnx", "sounddevice", "comtypes", "comtypes.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["desktop: needs a real Windows desktop session (run with -m desktop)"]
+addopts = "-m 'not desktop'"
