@@ -4,6 +4,7 @@ import time
 from typing import Any
 
 import pytest
+import uiautomation
 
 from tests.conftest import CALC, el
 from zeroclick import reflex, worker
@@ -264,6 +265,7 @@ def test_cached_info_never_labels_password_fields_from_content() -> None:
 class _Window:
     ClassName = worker.CHROMIUM_CLASS
     Name = "Electron app"
+    NativeWindowHandle = 0
 
 
 def _snapshot_with_reads(monkeypatch: pytest.MonkeyPatch, reads: list[int], cls: str) -> tuple[dict[str, Any], int]:
@@ -318,3 +320,20 @@ def test_group_wrapping_its_own_control_is_not_named_from_content() -> None:
     # Live case (Claude app): Group > Button "Back". Naming the Group "Back" made "click back" ambiguous.
     assert worker.content_label(_Node("", _Node("Back", invoke=True))) == ""
     assert worker.content_label(_Node("", _Node("", _Node("Back")), _Node("Close", toggle=True))) == ""
+
+
+def test_snapshot_of_minimized_window_says_so_and_skips_retry(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(worker, "_is_minimized", lambda _hwnd: True)
+    result, calls = _snapshot_with_reads(monkeypatch, [2], worker.CHROMIUM_CLASS)
+    assert calls == 1 and "minimized" in result and "sparse" not in result
+
+
+def test_find_window_prefers_a_visible_window_over_a_minimized_chrome(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Minimized Chrome reports IsOffscreen=False; _top_windows now marks it offscreen via IsIconic.
+    windows = [
+        {"element": "minimized", "title": "Inbox - Chrome", "offscreen": True, "minimized": True},
+        {"element": "visible", "title": "Inbox - Chrome", "offscreen": False, "minimized": False},
+    ]
+    monkeypatch.setattr(worker, "_top_windows", lambda: windows)
+    monkeypatch.setattr(uiautomation.Control, "CreateControlFromElement", staticmethod(lambda element: element))
+    assert worker.Worker()._find_window("inbox") == "visible"

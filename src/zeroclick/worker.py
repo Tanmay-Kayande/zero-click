@@ -69,13 +69,25 @@ def _cache_request() -> Any:
     return request
 
 
+def _is_minimized(hwnd: int) -> bool:
+    """Win32's own answer. UIA's IsOffscreen is not enough: minimized Chrome windows report False
+    (measured 2026-12-18), which made them look on screen with only their toolbar in the tree."""
+    return bool(hwnd) and bool(ctypes.windll.user32.IsIconic(hwnd))
+
+
 def _top_windows() -> list[dict[str, Any]]:
     """Top-level windows with title, pid, class and visibility, fetched in one cached call."""
     from uiautomation import uiautomation as core
 
     ia = core._AutomationClient.instance().IUIAutomation
     request = ia.CreateCacheRequest()
-    for prop in (_P.NameProperty, _P.ProcessIdProperty, _P.ClassNameProperty, _P.IsOffscreenProperty):
+    for prop in (
+        _P.NameProperty,
+        _P.ProcessIdProperty,
+        _P.ClassNameProperty,
+        _P.IsOffscreenProperty,
+        _P.NativeWindowHandleProperty,
+    ):
         request.AddProperty(prop)
     request.TreeScope = _TREE_SCOPE_CHILDREN
     root = ia.GetRootElement().BuildUpdatedCache(request)
@@ -85,13 +97,17 @@ def _top_windows() -> list[dict[str, Any]]:
         element = children.GetElement(i)
         title = element.GetCachedPropertyValue(_P.NameProperty) or ""
         if title:
+            hwnd = int(element.GetCachedPropertyValue(_P.NativeWindowHandleProperty) or 0)
+            minimized = _is_minimized(hwnd)
             windows.append(
                 {
                     "element": element,
                     "title": title,
                     "pid": element.GetCachedPropertyValue(_P.ProcessIdProperty),
                     "class": element.GetCachedPropertyValue(_P.ClassNameProperty) or "",
-                    "offscreen": bool(element.GetCachedPropertyValue(_P.IsOffscreenProperty)),
+                    "hwnd": hwnd,
+                    "minimized": minimized,
+                    "offscreen": minimized or bool(element.GetCachedPropertyValue(_P.IsOffscreenProperty)),
                 }
             )
     return windows
@@ -325,8 +341,9 @@ class Worker:
         max_depth = int(args.get("max_depth", 25))
         key = self._next_key()
         kept, infos, truncated = self._walk(window, key, max_elements, max_depth)
+        minimized = _is_minimized(int(window.NativeWindowHandle or 0))
         chromium = window.ClassName == CHROMIUM_CLASS
-        if chromium:
+        if chromium and not minimized:
             # Chromium/Electron builds its tree only after a UIA client asks, and drops it again when idle:
             # measured 4 actionable controls on the first two back-to-back reads, 130+ a few seconds later.
             deadline = time.monotonic() + COLD_RETRY_S
@@ -337,10 +354,12 @@ class Worker:
         result: dict[str, Any] = {"snapshot": key, "window": window.Name, "elements": infos}
         if truncated:
             result["truncated"] = truncated  # never truncate silently
-        if chromium and _actionable_count(infos) < COLD_MIN_ACTIONS:
+        if minimized:
+            result["minimized"] = "this window is minimized, so most of its content is not exposed; restore it first"
+        elif chromium and _actionable_count(infos) < COLD_MIN_ACTIONS:
             result["sparse"] = (
-                "this Chromium window exposes almost no controls; its page content may be missing "
-                "(seen with windows behind others). Bring it to the front and snapshot again, or use vision."
+                "this Chromium window still exposes almost no controls after retrying for 1.5 s; "
+                "snapshot again shortly, or use vision."
             )
         return result
 

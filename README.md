@@ -111,5 +111,6 @@ Measured on this machine (2026-12-16 to 2026-12-18):
   the taskbar, and Word, Excel and PowerPoint (start screens) plus a blank Word document.
 - Claude desktop app: 92%. Its 34 unnamed Groups each wrap a named control.
 - Docker Desktop exposed no controls at all. Apps running as administrator (Task Manager) can't be read.
-- Two Chrome windows showed only the browser toolbar (39 controls) for 3 s of retries. Page content was
-  probably missing because they sat behind other windows (not confirmed).
+- Two Chrome windows showed only the browser toolbar (39 controls). They were minimized, but Chrome reported
+  them as on screen to UIA (`IsOffscreen` false). Window discovery now also asks Win32 (`IsIconic`), and a
+  snapshot of a minimized window says so. A Chrome window behind three others still exposed its whole page.
