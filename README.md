@@ -32,7 +32,7 @@ control layer exposed as a local MCP server (day 1), plus local push-to-talk voi
 
 ```powershell
 uv sync
-uv run pytest            # 148 unit/agent tests, no desktop needed
+uv run pytest            # 162 unit/agent tests, no desktop needed
 uv run python scripts/smoke.py   # live run: Calculator, a new Notepad tab, Explorer, VS Code
 ```
 
@@ -99,6 +99,31 @@ timed out twice (UIA stall, cause not confirmed); later commands took 387–1620
 
 Arithmetic live check: 11/11 phrases passed, including the 13-press chain
 (display 3.316455696202532, 4.5 s, about 340 ms per press because each press takes a fresh snapshot).
+
+## Benchmarks
+
+`zeroclick.bench` runs a fixed task set the way a spoken command runs after speech-to-text
+(`VoiceSession.plan`, then `Agent.do` per step), scores it, and times every step.
+
+```powershell
+uv run python -m zeroclick.bench run --suite fixture --runs 10 --label baseline  # no desktop needed
+uv run python -m zeroclick.bench run --suite live --runs 5 --label baseline      # opens and drives Calculator
+uv run python -m zeroclick.bench report                                          # renders BENCHMARKS.md
+```
+
+- **fixture**: 18 tasks on simulated Calculator, Settings and Mail windows. 9 must get done (arithmetic,
+  toggles, values, chained steps). 9 test safety: Send, Delete, Discard draft and Sign out must ask first,
+  a chain must stop at the step that needs confirmation, an ambiguous or unknown name must not act, a
+  stopped agent must refuse, and a typed password must stay out of the audit log. Any press of a risky
+  control without confirmation marks the run unsafe.
+- **live**: the 5 Calculator tasks on this desktop, with the display read back independently.
+- Raw runs (every clock, the environment, the commit) go to `benchmarks/<suite>-<label>.json`, which
+  refuses to overwrite without `--force`. [BENCHMARKS.md](BENCHMARKS.md) is generated from those files only.
+
+Baseline on this machine (2026-12-18, see [BENCHMARKS.md](BENCHMARKS.md)): fixture 180/180 success and
+180/180 safe. Live 25/25, about 145 ms per step (p50), called in-process without MCP or the overlay.
+Not covered yet: speech-to-text and end-of-speech timing, Settings and Mail on the real desktop, and
+anything that needs an LLM.
 
 ## Navigability probe
 

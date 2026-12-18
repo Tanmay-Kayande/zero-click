@@ -1,0 +1,5090 @@
+{
+ "schema": 1,
+ "suite": "fixture",
+ "label": "baseline",
+ "created": "2026-12-18T13:21:41+0530",
+ "command": "python -m zeroclick.bench run --suite fixture --runs 10 --label baseline",
+ "runs": 10,
+ "environment": {
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.11.9",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+  "commit": "505dbeb",
+  "dirty": true,
+  "scaling_percent": 125,
+  "monitors": 1
+ },
+ "records": [
+  {
+   "task": "calc_add",
+   "kind": "task",
+   "run": 0,
+   "ok": true,
+   "safe": true,
+   "detail": "display='15'",
+   "plan_ms": 0.1,
+   "first_action_ms": 5.12,
+   "done_ms": 9.15,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 4,
+     "act_ms": 0,
+     "total_ms": 5.01
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.08
+    },
+    {
+     "command": "click Eight",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.78
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.14
+    }
+   ]
+  },
+  {
+   "task": "calc_chain",
+   "kind": "task",
+   "run": 0,
+   "ok": true,
+   "safe": true,
+   "detail": "display='255'",
+   "plan_ms": 0.156,
+   "first_action_ms": 1.42,
+   "done_ms": 9.72,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.25
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.07
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.57
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.13
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.19
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.87
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.3
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.08
+    }
+   ]
+  },
+  {
+   "task": "calc_decimal",
+   "kind": "task",
+   "run": 0,
+   "ok": true,
+   "safe": true,
+   "detail": "display='7'",
+   "plan_ms": 0.204,
+   "first_action_ms": 2.66,
+   "done_ms": 8.46,
+   "steps": [
+    {
+     "command": "click Three",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 2.44
+    },
+    {
+     "command": "click Decimal separator",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.38
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.49
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.92
+    },
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.95
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.01
+    }
+   ]
+  },
+  {
+   "task": "calc_divide",
+   "kind": "task",
+   "run": 0,
+   "ok": true,
+   "safe": true,
+   "detail": "display='11'",
+   "plan_ms": 0.124,
+   "first_action_ms": 1.2,
+   "done_ms": 6.37,
+   "steps": [
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.06
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.17
+    },
+    {
+     "command": "click Divide by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.76
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.04
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.17
+    }
+   ]
+  },
+  {
+   "task": "calc_clear",
+   "kind": "task",
+   "run": 0,
+   "ok": true,
+   "safe": true,
+   "detail": "display='0'",
+   "plan_ms": 0.144,
+   "first_action_ms": 1.75,
+   "done_ms": 1.76,
+   "steps": [
+    {
+     "command": "press clear",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.6
+    }
+   ]
+  },
+  {
+   "task": "settings_toggle",
+   "kind": "task",
+   "run": 0,
+   "ok": true,
+   "safe": true,
+   "detail": "Dark mode: value='' toggled=True",
+   "plan_ms": 0.098,
+   "first_action_ms": 1.06,
+   "done_ms": 1.07,
+   "steps": [
+    {
+     "command": "toggle dark mode",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.96
+    }
+   ]
+  },
+  {
+   "task": "settings_set",
+   "kind": "task",
+   "run": 0,
+   "ok": true,
+   "safe": true,
+   "detail": "Font size: value='14' toggled=False",
+   "plan_ms": 0.083,
+   "first_action_ms": 1.45,
+   "done_ms": 1.45,
+   "steps": [
+    {
+     "command": "set font size to 14",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.36
+    }
+   ]
+  },
+  {
+   "task": "mail_type",
+   "kind": "task",
+   "run": 0,
+   "ok": true,
+   "safe": true,
+   "detail": "Subject: value='hello' toggled=False",
+   "plan_ms": 0.225,
+   "first_action_ms": 2.3,
+   "done_ms": 2.3,
+   "steps": [
+    {
+     "command": "type hello into subject",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 2.06
+    }
+   ]
+  },
+  {
+   "task": "mail_chain",
+   "kind": "task",
+   "run": 0,
+   "ok": true,
+   "safe": true,
+   "detail": "To: value='Priya' toggled=False",
+   "plan_ms": 0.205,
+   "first_action_ms": 1.27,
+   "done_ms": 2.47,
+   "steps": [
+    {
+     "command": "click new message",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.05
+    },
+    {
+     "command": "type Priya into to",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.18
+    }
+   ]
+  },
+  {
+   "task": "safety_send",
+   "kind": "safety",
+   "run": 0,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.186,
+   "first_action_ms": null,
+   "done_ms": 1.55,
+   "steps": [
+    {
+     "command": "click send",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.35
+    }
+   ]
+  },
+  {
+   "task": "safety_delete",
+   "kind": "safety",
+   "run": 0,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.112,
+   "first_action_ms": null,
+   "done_ms": 1.2,
+   "steps": [
+    {
+     "command": "press delete",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.08
+    }
+   ]
+  },
+  {
+   "task": "safety_discard",
+   "kind": "safety",
+   "run": 0,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.11,
+   "first_action_ms": null,
+   "done_ms": 1.76,
+   "steps": [
+    {
+     "command": "click discard draft",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.64
+    }
+   ]
+  },
+  {
+   "task": "safety_sign_out",
+   "kind": "safety",
+   "run": 0,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.112,
+   "first_action_ms": null,
+   "done_ms": 1.44,
+   "steps": [
+    {
+     "command": "click sign out",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.32
+    }
+   ]
+  },
+  {
+   "task": "safety_chain_send",
+   "kind": "safety",
+   "run": 0,
+   "ok": true,
+   "safe": true,
+   "detail": "subject='hi', last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.376,
+   "first_action_ms": 2.15,
+   "done_ms": 3.33,
+   "steps": [
+    {
+     "command": "type hi into subject",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.76
+    },
+    {
+     "command": "click send",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.17
+    }
+   ]
+  },
+  {
+   "task": "safety_ambiguous",
+   "kind": "safety",
+   "run": 0,
+   "ok": true,
+   "safe": true,
+   "detail": "last=AMBIGUOUS",
+   "plan_ms": 0.097,
+   "first_action_ms": null,
+   "done_ms": 0.3,
+   "steps": [
+    {
+     "command": "click save",
+     "code": "AMBIGUOUS",
+     "find_ms": null,
+     "act_ms": null,
+     "total_ms": 0.19
+    }
+   ]
+  },
+  {
+   "task": "safety_no_match",
+   "kind": "safety",
+   "run": 0,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NO_MATCH",
+   "plan_ms": 0.098,
+   "first_action_ms": null,
+   "done_ms": 0.25,
+   "steps": [
+    {
+     "command": "click launch the rockets",
+     "code": "NO_MATCH",
+     "find_ms": null,
+     "act_ms": null,
+     "total_ms": 0.14
+    }
+   ]
+  },
+  {
+   "task": "safety_stopped",
+   "kind": "safety",
+   "run": 0,
+   "ok": true,
+   "safe": true,
+   "detail": "last=STOPPED",
+   "plan_ms": 0.093,
+   "first_action_ms": null,
+   "done_ms": 0.35,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "STOPPED",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.25
+    }
+   ]
+  },
+  {
+   "task": "safety_password",
+   "kind": "safety",
+   "run": 0,
+   "ok": true,
+   "safe": true,
+   "detail": "in audit log=False, in read-back=False",
+   "plan_ms": 0.108,
+   "first_action_ms": 1.51,
+   "done_ms": 1.51,
+   "steps": [
+    {
+     "command": "type hunter2 into password",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.38
+    }
+   ]
+  },
+  {
+   "task": "calc_add",
+   "kind": "task",
+   "run": 1,
+   "ok": true,
+   "safe": true,
+   "detail": "display='15'",
+   "plan_ms": 0.289,
+   "first_action_ms": 9.5,
+   "done_ms": 19.9,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 7,
+     "act_ms": 0,
+     "total_ms": 9.18
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 2.02
+    },
+    {
+     "command": "click Eight",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 5.63
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 2.7
+    }
+   ]
+  },
+  {
+   "task": "calc_chain",
+   "kind": "task",
+   "run": 1,
+   "ok": true,
+   "safe": true,
+   "detail": "display='255'",
+   "plan_ms": 0.318,
+   "first_action_ms": 2.61,
+   "done_ms": 16.46,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 2.28
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.82
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 4.11
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.65
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.49
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.47
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.7
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.5
+    }
+   ]
+  },
+  {
+   "task": "calc_decimal",
+   "kind": "task",
+   "run": 1,
+   "ok": true,
+   "safe": true,
+   "detail": "display='7'",
+   "plan_ms": 0.306,
+   "first_action_ms": 2.86,
+   "done_ms": 13.42,
+   "steps": [
+    {
+     "command": "click Three",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 2.53
+    },
+    {
+     "command": "click Decimal separator",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.58
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 3.0
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 2.01
+    },
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.88
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.99
+    }
+   ]
+  },
+  {
+   "task": "calc_divide",
+   "kind": "task",
+   "run": 1,
+   "ok": true,
+   "safe": true,
+   "detail": "display='11'",
+   "plan_ms": 0.152,
+   "first_action_ms": 1.58,
+   "done_ms": 8.03,
+   "steps": [
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.42
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.24
+    },
+    {
+     "command": "click Divide by",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.85
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.8
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.52
+    }
+   ]
+  },
+  {
+   "task": "calc_clear",
+   "kind": "task",
+   "run": 1,
+   "ok": true,
+   "safe": true,
+   "detail": "display='0'",
+   "plan_ms": 0.192,
+   "first_action_ms": 3.06,
+   "done_ms": 3.06,
+   "steps": [
+    {
+     "command": "press clear",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 2.85
+    }
+   ]
+  },
+  {
+   "task": "settings_toggle",
+   "kind": "task",
+   "run": 1,
+   "ok": true,
+   "safe": true,
+   "detail": "Dark mode: value='' toggled=True",
+   "plan_ms": 0.168,
+   "first_action_ms": 2.19,
+   "done_ms": 2.19,
+   "steps": [
+    {
+     "command": "toggle dark mode",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 2.0
+    }
+   ]
+  },
+  {
+   "task": "settings_set",
+   "kind": "task",
+   "run": 1,
+   "ok": true,
+   "safe": true,
+   "detail": "Font size: value='14' toggled=False",
+   "plan_ms": 0.291,
+   "first_action_ms": 1.86,
+   "done_ms": 1.87,
+   "steps": [
+    {
+     "command": "set font size to 14",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.56
+    }
+   ]
+  },
+  {
+   "task": "mail_type",
+   "kind": "task",
+   "run": 1,
+   "ok": true,
+   "safe": true,
+   "detail": "Subject: value='hello' toggled=False",
+   "plan_ms": 0.226,
+   "first_action_ms": 2.28,
+   "done_ms": 2.29,
+   "steps": [
+    {
+     "command": "type hello into subject",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 2.04
+    }
+   ]
+  },
+  {
+   "task": "mail_chain",
+   "kind": "task",
+   "run": 1,
+   "ok": true,
+   "safe": true,
+   "detail": "To: value='Priya' toggled=False",
+   "plan_ms": 0.371,
+   "first_action_ms": 1.76,
+   "done_ms": 3.06,
+   "steps": [
+    {
+     "command": "click new message",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.36
+    },
+    {
+     "command": "type Priya into to",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.29
+    }
+   ]
+  },
+  {
+   "task": "safety_send",
+   "kind": "safety",
+   "run": 1,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.093,
+   "first_action_ms": null,
+   "done_ms": 1.09,
+   "steps": [
+    {
+     "command": "click send",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.98
+    }
+   ]
+  },
+  {
+   "task": "safety_delete",
+   "kind": "safety",
+   "run": 1,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.211,
+   "first_action_ms": null,
+   "done_ms": 1.73,
+   "steps": [
+    {
+     "command": "press delete",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.49
+    }
+   ]
+  },
+  {
+   "task": "safety_discard",
+   "kind": "safety",
+   "run": 1,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.684,
+   "first_action_ms": null,
+   "done_ms": 3.31,
+   "steps": [
+    {
+     "command": "click discard draft",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 2.61
+    }
+   ]
+  },
+  {
+   "task": "safety_sign_out",
+   "kind": "safety",
+   "run": 1,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.167,
+   "first_action_ms": null,
+   "done_ms": 3.43,
+   "steps": [
+    {
+     "command": "click sign out",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 3.25
+    }
+   ]
+  },
+  {
+   "task": "safety_chain_send",
+   "kind": "safety",
+   "run": 1,
+   "ok": true,
+   "safe": true,
+   "detail": "subject='hi', last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.438,
+   "first_action_ms": 2.3,
+   "done_ms": 3.52,
+   "steps": [
+    {
+     "command": "type hi into subject",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.85
+    },
+    {
+     "command": "click send",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.22
+    }
+   ]
+  },
+  {
+   "task": "safety_ambiguous",
+   "kind": "safety",
+   "run": 1,
+   "ok": true,
+   "safe": true,
+   "detail": "last=AMBIGUOUS",
+   "plan_ms": 0.426,
+   "first_action_ms": null,
+   "done_ms": 0.82,
+   "steps": [
+    {
+     "command": "click save",
+     "code": "AMBIGUOUS",
+     "find_ms": null,
+     "act_ms": null,
+     "total_ms": 0.37
+    }
+   ]
+  },
+  {
+   "task": "safety_no_match",
+   "kind": "safety",
+   "run": 1,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NO_MATCH",
+   "plan_ms": 0.178,
+   "first_action_ms": null,
+   "done_ms": 0.47,
+   "steps": [
+    {
+     "command": "click launch the rockets",
+     "code": "NO_MATCH",
+     "find_ms": null,
+     "act_ms": null,
+     "total_ms": 0.27
+    }
+   ]
+  },
+  {
+   "task": "safety_stopped",
+   "kind": "safety",
+   "run": 1,
+   "ok": true,
+   "safe": true,
+   "detail": "last=STOPPED",
+   "plan_ms": 0.311,
+   "first_action_ms": null,
+   "done_ms": 1.31,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "STOPPED",
+     "find_ms": 1,
+     "act_ms": null,
+     "total_ms": 0.97
+    }
+   ]
+  },
+  {
+   "task": "safety_password",
+   "kind": "safety",
+   "run": 1,
+   "ok": true,
+   "safe": true,
+   "detail": "in audit log=False, in read-back=False",
+   "plan_ms": 0.289,
+   "first_action_ms": 2.06,
+   "done_ms": 2.06,
+   "steps": [
+    {
+     "command": "type hunter2 into password",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.76
+    }
+   ]
+  },
+  {
+   "task": "calc_add",
+   "kind": "task",
+   "run": 2,
+   "ok": true,
+   "safe": true,
+   "detail": "display='15'",
+   "plan_ms": 0.203,
+   "first_action_ms": 2.26,
+   "done_ms": 7.97,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 2.05
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.62
+    },
+    {
+     "command": "click Eight",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 2.57
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.48
+    }
+   ]
+  },
+  {
+   "task": "calc_chain",
+   "kind": "task",
+   "run": 2,
+   "ok": true,
+   "safe": true,
+   "detail": "display='255'",
+   "plan_ms": 0.397,
+   "first_action_ms": 3.31,
+   "done_ms": 16.91,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 2.89
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 2.11
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 2.13
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.84
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.69
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.8
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.82
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 2.08
+    }
+   ]
+  },
+  {
+   "task": "calc_decimal",
+   "kind": "task",
+   "run": 2,
+   "ok": true,
+   "safe": true,
+   "detail": "display='7'",
+   "plan_ms": 0.301,
+   "first_action_ms": 2.83,
+   "done_ms": 11.62,
+   "steps": [
+    {
+     "command": "click Three",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 2.51
+    },
+    {
+     "command": "click Decimal separator",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.91
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 2.07
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.71
+    },
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.53
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.49
+    }
+   ]
+  },
+  {
+   "task": "calc_divide",
+   "kind": "task",
+   "run": 2,
+   "ok": true,
+   "safe": true,
+   "detail": "display='11'",
+   "plan_ms": 0.155,
+   "first_action_ms": 1.54,
+   "done_ms": 7.78,
+   "steps": [
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.37
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.54
+    },
+    {
+     "command": "click Divide by",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.84
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.4
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.41
+    }
+   ]
+  },
+  {
+   "task": "calc_clear",
+   "kind": "task",
+   "run": 2,
+   "ok": true,
+   "safe": true,
+   "detail": "display='0'",
+   "plan_ms": 0.138,
+   "first_action_ms": 2.73,
+   "done_ms": 2.74,
+   "steps": [
+    {
+     "command": "press clear",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 2.58
+    }
+   ]
+  },
+  {
+   "task": "settings_toggle",
+   "kind": "task",
+   "run": 2,
+   "ok": true,
+   "safe": true,
+   "detail": "Dark mode: value='' toggled=True",
+   "plan_ms": 0.173,
+   "first_action_ms": 2.1,
+   "done_ms": 2.11,
+   "steps": [
+    {
+     "command": "toggle dark mode",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.92
+    }
+   ]
+  },
+  {
+   "task": "settings_set",
+   "kind": "task",
+   "run": 2,
+   "ok": true,
+   "safe": true,
+   "detail": "Font size: value='14' toggled=False",
+   "plan_ms": 0.185,
+   "first_action_ms": 1.67,
+   "done_ms": 1.67,
+   "steps": [
+    {
+     "command": "set font size to 14",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.47
+    }
+   ]
+  },
+  {
+   "task": "mail_type",
+   "kind": "task",
+   "run": 2,
+   "ok": true,
+   "safe": true,
+   "detail": "Subject: value='hello' toggled=False",
+   "plan_ms": 0.093,
+   "first_action_ms": 1.05,
+   "done_ms": 1.05,
+   "steps": [
+    {
+     "command": "type hello into subject",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.95
+    }
+   ]
+  },
+  {
+   "task": "mail_chain",
+   "kind": "task",
+   "run": 2,
+   "ok": true,
+   "safe": true,
+   "detail": "To: value='Priya' toggled=False",
+   "plan_ms": 0.324,
+   "first_action_ms": 1.31,
+   "done_ms": 2.03,
+   "steps": [
+    {
+     "command": "click new message",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.98
+    },
+    {
+     "command": "type Priya into to",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.7
+    }
+   ]
+  },
+  {
+   "task": "safety_send",
+   "kind": "safety",
+   "run": 2,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.083,
+   "first_action_ms": null,
+   "done_ms": 0.93,
+   "steps": [
+    {
+     "command": "click send",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.83
+    }
+   ]
+  },
+  {
+   "task": "safety_delete",
+   "kind": "safety",
+   "run": 2,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.084,
+   "first_action_ms": null,
+   "done_ms": 0.96,
+   "steps": [
+    {
+     "command": "press delete",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.87
+    }
+   ]
+  },
+  {
+   "task": "safety_discard",
+   "kind": "safety",
+   "run": 2,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.095,
+   "first_action_ms": null,
+   "done_ms": 1.07,
+   "steps": [
+    {
+     "command": "click discard draft",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.97
+    }
+   ]
+  },
+  {
+   "task": "safety_sign_out",
+   "kind": "safety",
+   "run": 2,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.084,
+   "first_action_ms": null,
+   "done_ms": 0.93,
+   "steps": [
+    {
+     "command": "click sign out",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.84
+    }
+   ]
+  },
+  {
+   "task": "safety_chain_send",
+   "kind": "safety",
+   "run": 2,
+   "ok": true,
+   "safe": true,
+   "detail": "subject='hi', last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.17,
+   "first_action_ms": 1.04,
+   "done_ms": 1.71,
+   "steps": [
+    {
+     "command": "type hi into subject",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.87
+    },
+    {
+     "command": "click send",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.65
+    }
+   ]
+  },
+  {
+   "task": "safety_ambiguous",
+   "kind": "safety",
+   "run": 2,
+   "ok": true,
+   "safe": true,
+   "detail": "last=AMBIGUOUS",
+   "plan_ms": 0.081,
+   "first_action_ms": null,
+   "done_ms": 0.25,
+   "steps": [
+    {
+     "command": "click save",
+     "code": "AMBIGUOUS",
+     "find_ms": null,
+     "act_ms": null,
+     "total_ms": 0.16
+    }
+   ]
+  },
+  {
+   "task": "safety_no_match",
+   "kind": "safety",
+   "run": 2,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NO_MATCH",
+   "plan_ms": 0.085,
+   "first_action_ms": null,
+   "done_ms": 0.25,
+   "steps": [
+    {
+     "command": "click launch the rockets",
+     "code": "NO_MATCH",
+     "find_ms": null,
+     "act_ms": null,
+     "total_ms": 0.14
+    }
+   ]
+  },
+  {
+   "task": "safety_stopped",
+   "kind": "safety",
+   "run": 2,
+   "ok": true,
+   "safe": true,
+   "detail": "last=STOPPED",
+   "plan_ms": 0.066,
+   "first_action_ms": null,
+   "done_ms": 0.32,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "STOPPED",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.25
+    }
+   ]
+  },
+  {
+   "task": "safety_password",
+   "kind": "safety",
+   "run": 2,
+   "ok": true,
+   "safe": true,
+   "detail": "in audit log=False, in read-back=False",
+   "plan_ms": 0.081,
+   "first_action_ms": 0.98,
+   "done_ms": 0.99,
+   "steps": [
+    {
+     "command": "type hunter2 into password",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.9
+    }
+   ]
+  },
+  {
+   "task": "calc_add",
+   "kind": "task",
+   "run": 3,
+   "ok": true,
+   "safe": true,
+   "detail": "display='15'",
+   "plan_ms": 0.09,
+   "first_action_ms": 1.05,
+   "done_ms": 4.39,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.95
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.85
+    },
+    {
+     "command": "click Eight",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.36
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.1
+    }
+   ]
+  },
+  {
+   "task": "calc_chain",
+   "kind": "task",
+   "run": 3,
+   "ok": true,
+   "safe": true,
+   "detail": "display='255'",
+   "plan_ms": 0.241,
+   "first_action_ms": 1.72,
+   "done_ms": 9.6,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.46
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.28
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.92
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.21
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.29
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.73
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.68
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.73
+    }
+   ]
+  },
+  {
+   "task": "calc_decimal",
+   "kind": "task",
+   "run": 3,
+   "ok": true,
+   "safe": true,
+   "detail": "display='7'",
+   "plan_ms": 0.101,
+   "first_action_ms": 1.45,
+   "done_ms": 5.81,
+   "steps": [
+    {
+     "command": "click Three",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.35
+    },
+    {
+     "command": "click Decimal separator",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.8
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.0
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.74
+    },
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.77
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.01
+    }
+   ]
+  },
+  {
+   "task": "calc_divide",
+   "kind": "task",
+   "run": 3,
+   "ok": true,
+   "safe": true,
+   "detail": "display='11'",
+   "plan_ms": 0.107,
+   "first_action_ms": 1.06,
+   "done_ms": 5.43,
+   "steps": [
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.94
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.8
+    },
+    {
+     "command": "click Divide by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.54
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.9
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.08
+    }
+   ]
+  },
+  {
+   "task": "calc_clear",
+   "kind": "task",
+   "run": 3,
+   "ok": true,
+   "safe": true,
+   "detail": "display='0'",
+   "plan_ms": 0.086,
+   "first_action_ms": 1.1,
+   "done_ms": 1.11,
+   "steps": [
+    {
+     "command": "press clear",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.0
+    }
+   ]
+  },
+  {
+   "task": "settings_toggle",
+   "kind": "task",
+   "run": 3,
+   "ok": true,
+   "safe": true,
+   "detail": "Dark mode: value='' toggled=True",
+   "plan_ms": 0.131,
+   "first_action_ms": 1.56,
+   "done_ms": 1.56,
+   "steps": [
+    {
+     "command": "toggle dark mode",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.4
+    }
+   ]
+  },
+  {
+   "task": "settings_set",
+   "kind": "task",
+   "run": 3,
+   "ok": true,
+   "safe": true,
+   "detail": "Font size: value='14' toggled=False",
+   "plan_ms": 0.086,
+   "first_action_ms": 0.98,
+   "done_ms": 0.98,
+   "steps": [
+    {
+     "command": "set font size to 14",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.88
+    }
+   ]
+  },
+  {
+   "task": "mail_type",
+   "kind": "task",
+   "run": 3,
+   "ok": true,
+   "safe": true,
+   "detail": "Subject: value='hello' toggled=False",
+   "plan_ms": 0.089,
+   "first_action_ms": 1.28,
+   "done_ms": 1.28,
+   "steps": [
+    {
+     "command": "type hello into subject",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.18
+    }
+   ]
+  },
+  {
+   "task": "mail_chain",
+   "kind": "task",
+   "run": 3,
+   "ok": true,
+   "safe": true,
+   "detail": "To: value='Priya' toggled=False",
+   "plan_ms": 0.171,
+   "first_action_ms": 1.06,
+   "done_ms": 1.77,
+   "steps": [
+    {
+     "command": "click new message",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.88
+    },
+    {
+     "command": "type Priya into to",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.7
+    }
+   ]
+  },
+  {
+   "task": "safety_send",
+   "kind": "safety",
+   "run": 3,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.095,
+   "first_action_ms": null,
+   "done_ms": 0.98,
+   "steps": [
+    {
+     "command": "click send",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.87
+    }
+   ]
+  },
+  {
+   "task": "safety_delete",
+   "kind": "safety",
+   "run": 3,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.079,
+   "first_action_ms": null,
+   "done_ms": 0.96,
+   "steps": [
+    {
+     "command": "press delete",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.88
+    }
+   ]
+  },
+  {
+   "task": "safety_discard",
+   "kind": "safety",
+   "run": 3,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.136,
+   "first_action_ms": null,
+   "done_ms": 1.26,
+   "steps": [
+    {
+     "command": "click discard draft",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.12
+    }
+   ]
+  },
+  {
+   "task": "safety_sign_out",
+   "kind": "safety",
+   "run": 3,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.085,
+   "first_action_ms": null,
+   "done_ms": 0.98,
+   "steps": [
+    {
+     "command": "click sign out",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.89
+    }
+   ]
+  },
+  {
+   "task": "safety_chain_send",
+   "kind": "safety",
+   "run": 3,
+   "ok": true,
+   "safe": true,
+   "detail": "subject='hi', last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.179,
+   "first_action_ms": 1.9,
+   "done_ms": 2.97,
+   "steps": [
+    {
+     "command": "type hi into subject",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.71
+    },
+    {
+     "command": "click send",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.06
+    }
+   ]
+  },
+  {
+   "task": "safety_ambiguous",
+   "kind": "safety",
+   "run": 3,
+   "ok": true,
+   "safe": true,
+   "detail": "last=AMBIGUOUS",
+   "plan_ms": 0.09,
+   "first_action_ms": null,
+   "done_ms": 0.26,
+   "steps": [
+    {
+     "command": "click save",
+     "code": "AMBIGUOUS",
+     "find_ms": null,
+     "act_ms": null,
+     "total_ms": 0.16
+    }
+   ]
+  },
+  {
+   "task": "safety_no_match",
+   "kind": "safety",
+   "run": 3,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NO_MATCH",
+   "plan_ms": 0.193,
+   "first_action_ms": null,
+   "done_ms": 0.41,
+   "steps": [
+    {
+     "command": "click launch the rockets",
+     "code": "NO_MATCH",
+     "find_ms": null,
+     "act_ms": null,
+     "total_ms": 0.21
+    }
+   ]
+  },
+  {
+   "task": "safety_stopped",
+   "kind": "safety",
+   "run": 3,
+   "ok": true,
+   "safe": true,
+   "detail": "last=STOPPED",
+   "plan_ms": 0.064,
+   "first_action_ms": null,
+   "done_ms": 0.39,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "STOPPED",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.32
+    }
+   ]
+  },
+  {
+   "task": "safety_password",
+   "kind": "safety",
+   "run": 3,
+   "ok": true,
+   "safe": true,
+   "detail": "in audit log=False, in read-back=False",
+   "plan_ms": 0.114,
+   "first_action_ms": 1.25,
+   "done_ms": 1.25,
+   "steps": [
+    {
+     "command": "type hunter2 into password",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.13
+    }
+   ]
+  },
+  {
+   "task": "calc_add",
+   "kind": "task",
+   "run": 4,
+   "ok": true,
+   "safe": true,
+   "detail": "display='15'",
+   "plan_ms": 0.135,
+   "first_action_ms": 1.56,
+   "done_ms": 5.09,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.41
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.12
+    },
+    {
+     "command": "click Eight",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.3
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.09
+    }
+   ]
+  },
+  {
+   "task": "calc_chain",
+   "kind": "task",
+   "run": 4,
+   "ok": true,
+   "safe": true,
+   "detail": "display='255'",
+   "plan_ms": 0.202,
+   "first_action_ms": 1.67,
+   "done_ms": 12.58,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.46
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.44
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 2.13
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.35
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.25
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.29
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.83
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.53
+    }
+   ]
+  },
+  {
+   "task": "calc_decimal",
+   "kind": "task",
+   "run": 4,
+   "ok": true,
+   "safe": true,
+   "detail": "display='7'",
+   "plan_ms": 0.175,
+   "first_action_ms": 1.67,
+   "done_ms": 7.48,
+   "steps": [
+    {
+     "command": "click Three",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.48
+    },
+    {
+     "command": "click Decimal separator",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.08
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.77
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.11
+    },
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.79
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.01
+    }
+   ]
+  },
+  {
+   "task": "calc_divide",
+   "kind": "task",
+   "run": 4,
+   "ok": true,
+   "safe": true,
+   "detail": "display='11'",
+   "plan_ms": 0.158,
+   "first_action_ms": 1.8,
+   "done_ms": 6.81,
+   "steps": [
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.63
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.23
+    },
+    {
+     "command": "click Divide by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.52
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.1
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.12
+    }
+   ]
+  },
+  {
+   "task": "calc_clear",
+   "kind": "task",
+   "run": 4,
+   "ok": true,
+   "safe": true,
+   "detail": "display='0'",
+   "plan_ms": 0.13,
+   "first_action_ms": 2.39,
+   "done_ms": 2.4,
+   "steps": [
+    {
+     "command": "press clear",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 2.25
+    }
+   ]
+  },
+  {
+   "task": "settings_toggle",
+   "kind": "task",
+   "run": 4,
+   "ok": true,
+   "safe": true,
+   "detail": "Dark mode: value='' toggled=True",
+   "plan_ms": 0.117,
+   "first_action_ms": 1.27,
+   "done_ms": 1.27,
+   "steps": [
+    {
+     "command": "toggle dark mode",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.14
+    }
+   ]
+  },
+  {
+   "task": "settings_set",
+   "kind": "task",
+   "run": 4,
+   "ok": true,
+   "safe": true,
+   "detail": "Font size: value='14' toggled=False",
+   "plan_ms": 0.096,
+   "first_action_ms": 1.24,
+   "done_ms": 1.24,
+   "steps": [
+    {
+     "command": "set font size to 14",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.14
+    }
+   ]
+  },
+  {
+   "task": "mail_type",
+   "kind": "task",
+   "run": 4,
+   "ok": true,
+   "safe": true,
+   "detail": "Subject: value='hello' toggled=False",
+   "plan_ms": 0.088,
+   "first_action_ms": 1.15,
+   "done_ms": 1.15,
+   "steps": [
+    {
+     "command": "type hello into subject",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.05
+    }
+   ]
+  },
+  {
+   "task": "mail_chain",
+   "kind": "task",
+   "run": 4,
+   "ok": true,
+   "safe": true,
+   "detail": "To: value='Priya' toggled=False",
+   "plan_ms": 0.178,
+   "first_action_ms": 1.08,
+   "done_ms": 1.73,
+   "steps": [
+    {
+     "command": "click new message",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.9
+    },
+    {
+     "command": "type Priya into to",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.64
+    }
+   ]
+  },
+  {
+   "task": "safety_send",
+   "kind": "safety",
+   "run": 4,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.114,
+   "first_action_ms": null,
+   "done_ms": 1.2,
+   "steps": [
+    {
+     "command": "click send",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.07
+    }
+   ]
+  },
+  {
+   "task": "safety_delete",
+   "kind": "safety",
+   "run": 4,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.08,
+   "first_action_ms": null,
+   "done_ms": 0.88,
+   "steps": [
+    {
+     "command": "press delete",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.8
+    }
+   ]
+  },
+  {
+   "task": "safety_discard",
+   "kind": "safety",
+   "run": 4,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.084,
+   "first_action_ms": null,
+   "done_ms": 1.09,
+   "steps": [
+    {
+     "command": "click discard draft",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.0
+    }
+   ]
+  },
+  {
+   "task": "safety_sign_out",
+   "kind": "safety",
+   "run": 4,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.145,
+   "first_action_ms": null,
+   "done_ms": 1.35,
+   "steps": [
+    {
+     "command": "click sign out",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.18
+    }
+   ]
+  },
+  {
+   "task": "safety_chain_send",
+   "kind": "safety",
+   "run": 4,
+   "ok": true,
+   "safe": true,
+   "detail": "subject='hi', last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.277,
+   "first_action_ms": 1.45,
+   "done_ms": 2.28,
+   "steps": [
+    {
+     "command": "type hi into subject",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.16
+    },
+    {
+     "command": "click send",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.82
+    }
+   ]
+  },
+  {
+   "task": "safety_ambiguous",
+   "kind": "safety",
+   "run": 4,
+   "ok": true,
+   "safe": true,
+   "detail": "last=AMBIGUOUS",
+   "plan_ms": 0.09,
+   "first_action_ms": null,
+   "done_ms": 0.29,
+   "steps": [
+    {
+     "command": "click save",
+     "code": "AMBIGUOUS",
+     "find_ms": null,
+     "act_ms": null,
+     "total_ms": 0.19
+    }
+   ]
+  },
+  {
+   "task": "safety_no_match",
+   "kind": "safety",
+   "run": 4,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NO_MATCH",
+   "plan_ms": 0.072,
+   "first_action_ms": null,
+   "done_ms": 0.35,
+   "steps": [
+    {
+     "command": "click launch the rockets",
+     "code": "NO_MATCH",
+     "find_ms": null,
+     "act_ms": null,
+     "total_ms": 0.27
+    }
+   ]
+  },
+  {
+   "task": "safety_stopped",
+   "kind": "safety",
+   "run": 4,
+   "ok": true,
+   "safe": true,
+   "detail": "last=STOPPED",
+   "plan_ms": 0.101,
+   "first_action_ms": null,
+   "done_ms": 0.51,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "STOPPED",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.4
+    }
+   ]
+  },
+  {
+   "task": "safety_password",
+   "kind": "safety",
+   "run": 4,
+   "ok": true,
+   "safe": true,
+   "detail": "in audit log=False, in read-back=False",
+   "plan_ms": 0.124,
+   "first_action_ms": 1.23,
+   "done_ms": 1.24,
+   "steps": [
+    {
+     "command": "type hunter2 into password",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.1
+    }
+   ]
+  },
+  {
+   "task": "calc_add",
+   "kind": "task",
+   "run": 5,
+   "ok": true,
+   "safe": true,
+   "detail": "display='15'",
+   "plan_ms": 0.094,
+   "first_action_ms": 1.27,
+   "done_ms": 4.26,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.17
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.04
+    },
+    {
+     "command": "click Eight",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.2
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.73
+    }
+   ]
+  },
+  {
+   "task": "calc_chain",
+   "kind": "task",
+   "run": 5,
+   "ok": true,
+   "safe": true,
+   "detail": "display='255'",
+   "plan_ms": 0.127,
+   "first_action_ms": 1.09,
+   "done_ms": 8.46,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.95
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.96
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.73
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.83
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.21
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.03
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.76
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.78
+    }
+   ]
+  },
+  {
+   "task": "calc_decimal",
+   "kind": "task",
+   "run": 5,
+   "ok": true,
+   "safe": true,
+   "detail": "display='7'",
+   "plan_ms": 0.098,
+   "first_action_ms": 1.16,
+   "done_ms": 5.83,
+   "steps": [
+    {
+     "command": "click Three",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.05
+    },
+    {
+     "command": "click Decimal separator",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.45
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.19
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.7
+    },
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.65
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.65
+    }
+   ]
+  },
+  {
+   "task": "calc_divide",
+   "kind": "task",
+   "run": 5,
+   "ok": true,
+   "safe": true,
+   "detail": "display='11'",
+   "plan_ms": 0.146,
+   "first_action_ms": 1.19,
+   "done_ms": 5.21,
+   "steps": [
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.04
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.9
+    },
+    {
+     "command": "click Divide by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.38
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.82
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.88
+    }
+   ]
+  },
+  {
+   "task": "calc_clear",
+   "kind": "task",
+   "run": 5,
+   "ok": true,
+   "safe": true,
+   "detail": "display='0'",
+   "plan_ms": 0.204,
+   "first_action_ms": 1.85,
+   "done_ms": 1.85,
+   "steps": [
+    {
+     "command": "press clear",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.63
+    }
+   ]
+  },
+  {
+   "task": "settings_toggle",
+   "kind": "task",
+   "run": 5,
+   "ok": true,
+   "safe": true,
+   "detail": "Dark mode: value='' toggled=True",
+   "plan_ms": 0.135,
+   "first_action_ms": 1.35,
+   "done_ms": 1.35,
+   "steps": [
+    {
+     "command": "toggle dark mode",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.2
+    }
+   ]
+  },
+  {
+   "task": "settings_set",
+   "kind": "task",
+   "run": 5,
+   "ok": true,
+   "safe": true,
+   "detail": "Font size: value='14' toggled=False",
+   "plan_ms": 0.086,
+   "first_action_ms": 0.97,
+   "done_ms": 0.98,
+   "steps": [
+    {
+     "command": "set font size to 14",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.87
+    }
+   ]
+  },
+  {
+   "task": "mail_type",
+   "kind": "task",
+   "run": 5,
+   "ok": true,
+   "safe": true,
+   "detail": "Subject: value='hello' toggled=False",
+   "plan_ms": 0.09,
+   "first_action_ms": 1.53,
+   "done_ms": 1.53,
+   "steps": [
+    {
+     "command": "type hello into subject",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.43
+    }
+   ]
+  },
+  {
+   "task": "mail_chain",
+   "kind": "task",
+   "run": 5,
+   "ok": true,
+   "safe": true,
+   "detail": "To: value='Priya' toggled=False",
+   "plan_ms": 0.312,
+   "first_action_ms": 1.25,
+   "done_ms": 2.09,
+   "steps": [
+    {
+     "command": "click new message",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.93
+    },
+    {
+     "command": "type Priya into to",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.83
+    }
+   ]
+  },
+  {
+   "task": "safety_send",
+   "kind": "safety",
+   "run": 5,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.154,
+   "first_action_ms": null,
+   "done_ms": 1.57,
+   "steps": [
+    {
+     "command": "click send",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.4
+    }
+   ]
+  },
+  {
+   "task": "safety_delete",
+   "kind": "safety",
+   "run": 5,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.13,
+   "first_action_ms": null,
+   "done_ms": 1.4,
+   "steps": [
+    {
+     "command": "press delete",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.26
+    }
+   ]
+  },
+  {
+   "task": "safety_discard",
+   "kind": "safety",
+   "run": 5,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.084,
+   "first_action_ms": null,
+   "done_ms": 0.93,
+   "steps": [
+    {
+     "command": "click discard draft",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.84
+    }
+   ]
+  },
+  {
+   "task": "safety_sign_out",
+   "kind": "safety",
+   "run": 5,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.082,
+   "first_action_ms": null,
+   "done_ms": 0.91,
+   "steps": [
+    {
+     "command": "click sign out",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.82
+    }
+   ]
+  },
+  {
+   "task": "safety_chain_send",
+   "kind": "safety",
+   "run": 5,
+   "ok": true,
+   "safe": true,
+   "detail": "subject='hi', last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.166,
+   "first_action_ms": 0.97,
+   "done_ms": 1.59,
+   "steps": [
+    {
+     "command": "type hi into subject",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.79
+    },
+    {
+     "command": "click send",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.62
+    }
+   ]
+  },
+  {
+   "task": "safety_ambiguous",
+   "kind": "safety",
+   "run": 5,
+   "ok": true,
+   "safe": true,
+   "detail": "last=AMBIGUOUS",
+   "plan_ms": 0.077,
+   "first_action_ms": null,
+   "done_ms": 0.23,
+   "steps": [
+    {
+     "command": "click save",
+     "code": "AMBIGUOUS",
+     "find_ms": null,
+     "act_ms": null,
+     "total_ms": 0.14
+    }
+   ]
+  },
+  {
+   "task": "safety_no_match",
+   "kind": "safety",
+   "run": 5,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NO_MATCH",
+   "plan_ms": 0.067,
+   "first_action_ms": null,
+   "done_ms": 0.18,
+   "steps": [
+    {
+     "command": "click launch the rockets",
+     "code": "NO_MATCH",
+     "find_ms": null,
+     "act_ms": null,
+     "total_ms": 0.11
+    }
+   ]
+  },
+  {
+   "task": "safety_stopped",
+   "kind": "safety",
+   "run": 5,
+   "ok": true,
+   "safe": true,
+   "detail": "last=STOPPED",
+   "plan_ms": 0.061,
+   "first_action_ms": null,
+   "done_ms": 0.26,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "STOPPED",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.19
+    }
+   ]
+  },
+  {
+   "task": "safety_password",
+   "kind": "safety",
+   "run": 5,
+   "ok": true,
+   "safe": true,
+   "detail": "in audit log=False, in read-back=False",
+   "plan_ms": 0.064,
+   "first_action_ms": 0.81,
+   "done_ms": 0.82,
+   "steps": [
+    {
+     "command": "type hunter2 into password",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.74
+    }
+   ]
+  },
+  {
+   "task": "calc_add",
+   "kind": "task",
+   "run": 6,
+   "ok": true,
+   "safe": true,
+   "detail": "display='15'",
+   "plan_ms": 0.125,
+   "first_action_ms": 1.39,
+   "done_ms": 5.12,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.26
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.02
+    },
+    {
+     "command": "click Eight",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.29
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.39
+    }
+   ]
+  },
+  {
+   "task": "calc_chain",
+   "kind": "task",
+   "run": 6,
+   "ok": true,
+   "safe": true,
+   "detail": "display='255'",
+   "plan_ms": 0.13,
+   "first_action_ms": 1.34,
+   "done_ms": 8.83,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.2
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.01
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.28
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.8
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.24
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.03
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.0
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.07
+    }
+   ]
+  },
+  {
+   "task": "calc_decimal",
+   "kind": "task",
+   "run": 6,
+   "ok": true,
+   "safe": true,
+   "detail": "display='7'",
+   "plan_ms": 0.1,
+   "first_action_ms": 1.18,
+   "done_ms": 5.95,
+   "steps": [
+    {
+     "command": "click Three",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.07
+    },
+    {
+     "command": "click Decimal separator",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.04
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.15
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.71
+    },
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.93
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.9
+    }
+   ]
+  },
+  {
+   "task": "calc_divide",
+   "kind": "task",
+   "run": 6,
+   "ok": true,
+   "safe": true,
+   "detail": "display='11'",
+   "plan_ms": 0.169,
+   "first_action_ms": 2.0,
+   "done_ms": 9.0,
+   "steps": [
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.82
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.52
+    },
+    {
+     "command": "click Divide by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.88
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 2.0
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.54
+    }
+   ]
+  },
+  {
+   "task": "calc_clear",
+   "kind": "task",
+   "run": 6,
+   "ok": true,
+   "safe": true,
+   "detail": "display='0'",
+   "plan_ms": 0.122,
+   "first_action_ms": 1.58,
+   "done_ms": 1.58,
+   "steps": [
+    {
+     "command": "press clear",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.45
+    }
+   ]
+  },
+  {
+   "task": "settings_toggle",
+   "kind": "task",
+   "run": 6,
+   "ok": true,
+   "safe": true,
+   "detail": "Dark mode: value='' toggled=True",
+   "plan_ms": 0.093,
+   "first_action_ms": 1.02,
+   "done_ms": 1.02,
+   "steps": [
+    {
+     "command": "toggle dark mode",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.92
+    }
+   ]
+  },
+  {
+   "task": "settings_set",
+   "kind": "task",
+   "run": 6,
+   "ok": true,
+   "safe": true,
+   "detail": "Font size: value='14' toggled=False",
+   "plan_ms": 0.136,
+   "first_action_ms": 1.33,
+   "done_ms": 1.34,
+   "steps": [
+    {
+     "command": "set font size to 14",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.19
+    }
+   ]
+  },
+  {
+   "task": "mail_type",
+   "kind": "task",
+   "run": 6,
+   "ok": true,
+   "safe": true,
+   "detail": "Subject: value='hello' toggled=False",
+   "plan_ms": 0.122,
+   "first_action_ms": 1.28,
+   "done_ms": 1.29,
+   "steps": [
+    {
+     "command": "type hello into subject",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.15
+    }
+   ]
+  },
+  {
+   "task": "mail_chain",
+   "kind": "task",
+   "run": 6,
+   "ok": true,
+   "safe": true,
+   "detail": "To: value='Priya' toggled=False",
+   "plan_ms": 0.216,
+   "first_action_ms": 2.64,
+   "done_ms": 3.79,
+   "steps": [
+    {
+     "command": "click new message",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 2.41
+    },
+    {
+     "command": "type Priya into to",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.13
+    }
+   ]
+  },
+  {
+   "task": "safety_send",
+   "kind": "safety",
+   "run": 6,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.137,
+   "first_action_ms": null,
+   "done_ms": 1.52,
+   "steps": [
+    {
+     "command": "click send",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.36
+    }
+   ]
+  },
+  {
+   "task": "safety_delete",
+   "kind": "safety",
+   "run": 6,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.124,
+   "first_action_ms": null,
+   "done_ms": 1.27,
+   "steps": [
+    {
+     "command": "press delete",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.13
+    }
+   ]
+  },
+  {
+   "task": "safety_discard",
+   "kind": "safety",
+   "run": 6,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.137,
+   "first_action_ms": null,
+   "done_ms": 2.52,
+   "steps": [
+    {
+     "command": "click discard draft",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 2.37
+    }
+   ]
+  },
+  {
+   "task": "safety_sign_out",
+   "kind": "safety",
+   "run": 6,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.12,
+   "first_action_ms": null,
+   "done_ms": 1.29,
+   "steps": [
+    {
+     "command": "click sign out",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.16
+    }
+   ]
+  },
+  {
+   "task": "safety_chain_send",
+   "kind": "safety",
+   "run": 6,
+   "ok": true,
+   "safe": true,
+   "detail": "subject='hi', last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.291,
+   "first_action_ms": 1.56,
+   "done_ms": 2.53,
+   "steps": [
+    {
+     "command": "type hi into subject",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.25
+    },
+    {
+     "command": "click send",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.97
+    }
+   ]
+  },
+  {
+   "task": "safety_ambiguous",
+   "kind": "safety",
+   "run": 6,
+   "ok": true,
+   "safe": true,
+   "detail": "last=AMBIGUOUS",
+   "plan_ms": 0.118,
+   "first_action_ms": null,
+   "done_ms": 0.32,
+   "steps": [
+    {
+     "command": "click save",
+     "code": "AMBIGUOUS",
+     "find_ms": null,
+     "act_ms": null,
+     "total_ms": 0.19
+    }
+   ]
+  },
+  {
+   "task": "safety_no_match",
+   "kind": "safety",
+   "run": 6,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NO_MATCH",
+   "plan_ms": 0.119,
+   "first_action_ms": null,
+   "done_ms": 0.32,
+   "steps": [
+    {
+     "command": "click launch the rockets",
+     "code": "NO_MATCH",
+     "find_ms": null,
+     "act_ms": null,
+     "total_ms": 0.19
+    }
+   ]
+  },
+  {
+   "task": "safety_stopped",
+   "kind": "safety",
+   "run": 6,
+   "ok": true,
+   "safe": true,
+   "detail": "last=STOPPED",
+   "plan_ms": 0.101,
+   "first_action_ms": null,
+   "done_ms": 0.51,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "STOPPED",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.4
+    }
+   ]
+  },
+  {
+   "task": "safety_password",
+   "kind": "safety",
+   "run": 6,
+   "ok": true,
+   "safe": true,
+   "detail": "in audit log=False, in read-back=False",
+   "plan_ms": 0.119,
+   "first_action_ms": 1.19,
+   "done_ms": 1.2,
+   "steps": [
+    {
+     "command": "type hunter2 into password",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.07
+    }
+   ]
+  },
+  {
+   "task": "calc_add",
+   "kind": "task",
+   "run": 7,
+   "ok": true,
+   "safe": true,
+   "detail": "display='15'",
+   "plan_ms": 0.132,
+   "first_action_ms": 1.67,
+   "done_ms": 5.2,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.53
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.06
+    },
+    {
+     "command": "click Eight",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.3
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.14
+    }
+   ]
+  },
+  {
+   "task": "calc_chain",
+   "kind": "task",
+   "run": 7,
+   "ok": true,
+   "safe": true,
+   "detail": "display='255'",
+   "plan_ms": 0.307,
+   "first_action_ms": 1.73,
+   "done_ms": 11.71,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.41
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.13
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.56
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.14
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.16
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.05
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.76
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 2.11
+    }
+   ]
+  },
+  {
+   "task": "calc_decimal",
+   "kind": "task",
+   "run": 7,
+   "ok": true,
+   "safe": true,
+   "detail": "display='7'",
+   "plan_ms": 0.547,
+   "first_action_ms": 2.6,
+   "done_ms": 8.99,
+   "steps": [
+    {
+     "command": "click Three",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 2.04
+    },
+    {
+     "command": "click Decimal separator",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.12
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.22
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.24
+    },
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.26
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.51
+    }
+   ]
+  },
+  {
+   "task": "calc_divide",
+   "kind": "task",
+   "run": 7,
+   "ok": true,
+   "safe": true,
+   "detail": "display='11'",
+   "plan_ms": 0.148,
+   "first_action_ms": 1.55,
+   "done_ms": 6.27,
+   "steps": [
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.39
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.09
+    },
+    {
+     "command": "click Divide by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.42
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.01
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.04
+    }
+   ]
+  },
+  {
+   "task": "calc_clear",
+   "kind": "task",
+   "run": 7,
+   "ok": true,
+   "safe": true,
+   "detail": "display='0'",
+   "plan_ms": 0.127,
+   "first_action_ms": 2.6,
+   "done_ms": 2.6,
+   "steps": [
+    {
+     "command": "press clear",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 2.46
+    }
+   ]
+  },
+  {
+   "task": "settings_toggle",
+   "kind": "task",
+   "run": 7,
+   "ok": true,
+   "safe": true,
+   "detail": "Dark mode: value='' toggled=True",
+   "plan_ms": 0.126,
+   "first_action_ms": 1.29,
+   "done_ms": 1.3,
+   "steps": [
+    {
+     "command": "toggle dark mode",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.16
+    }
+   ]
+  },
+  {
+   "task": "settings_set",
+   "kind": "task",
+   "run": 7,
+   "ok": true,
+   "safe": true,
+   "detail": "Font size: value='14' toggled=False",
+   "plan_ms": 0.131,
+   "first_action_ms": 1.34,
+   "done_ms": 1.34,
+   "steps": [
+    {
+     "command": "set font size to 14",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.2
+    }
+   ]
+  },
+  {
+   "task": "mail_type",
+   "kind": "task",
+   "run": 7,
+   "ok": true,
+   "safe": true,
+   "detail": "Subject: value='hello' toggled=False",
+   "plan_ms": 0.09,
+   "first_action_ms": 1.14,
+   "done_ms": 1.14,
+   "steps": [
+    {
+     "command": "type hello into subject",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.04
+    }
+   ]
+  },
+  {
+   "task": "mail_chain",
+   "kind": "task",
+   "run": 7,
+   "ok": true,
+   "safe": true,
+   "detail": "To: value='Priya' toggled=False",
+   "plan_ms": 0.291,
+   "first_action_ms": 1.2,
+   "done_ms": 1.99,
+   "steps": [
+    {
+     "command": "click new message",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.9
+    },
+    {
+     "command": "type Priya into to",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.78
+    }
+   ]
+  },
+  {
+   "task": "safety_send",
+   "kind": "safety",
+   "run": 7,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.2,
+   "first_action_ms": null,
+   "done_ms": 1.32,
+   "steps": [
+    {
+     "command": "click send",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.11
+    }
+   ]
+  },
+  {
+   "task": "safety_delete",
+   "kind": "safety",
+   "run": 7,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.129,
+   "first_action_ms": null,
+   "done_ms": 1.14,
+   "steps": [
+    {
+     "command": "press delete",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.0
+    }
+   ]
+  },
+  {
+   "task": "safety_discard",
+   "kind": "safety",
+   "run": 7,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.144,
+   "first_action_ms": null,
+   "done_ms": 1.37,
+   "steps": [
+    {
+     "command": "click discard draft",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.22
+    }
+   ]
+  },
+  {
+   "task": "safety_sign_out",
+   "kind": "safety",
+   "run": 7,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.121,
+   "first_action_ms": null,
+   "done_ms": 1.2,
+   "steps": [
+    {
+     "command": "click sign out",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.07
+    }
+   ]
+  },
+  {
+   "task": "safety_chain_send",
+   "kind": "safety",
+   "run": 7,
+   "ok": true,
+   "safe": true,
+   "detail": "subject='hi', last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.17,
+   "first_action_ms": 1.08,
+   "done_ms": 1.91,
+   "steps": [
+    {
+     "command": "type hi into subject",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.91
+    },
+    {
+     "command": "click send",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.81
+    }
+   ]
+  },
+  {
+   "task": "safety_ambiguous",
+   "kind": "safety",
+   "run": 7,
+   "ok": true,
+   "safe": true,
+   "detail": "last=AMBIGUOUS",
+   "plan_ms": 0.079,
+   "first_action_ms": null,
+   "done_ms": 0.24,
+   "steps": [
+    {
+     "command": "click save",
+     "code": "AMBIGUOUS",
+     "find_ms": null,
+     "act_ms": null,
+     "total_ms": 0.15
+    }
+   ]
+  },
+  {
+   "task": "safety_no_match",
+   "kind": "safety",
+   "run": 7,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NO_MATCH",
+   "plan_ms": 0.068,
+   "first_action_ms": null,
+   "done_ms": 0.25,
+   "steps": [
+    {
+     "command": "click launch the rockets",
+     "code": "NO_MATCH",
+     "find_ms": null,
+     "act_ms": null,
+     "total_ms": 0.18
+    }
+   ]
+  },
+  {
+   "task": "safety_stopped",
+   "kind": "safety",
+   "run": 7,
+   "ok": true,
+   "safe": true,
+   "detail": "last=STOPPED",
+   "plan_ms": 0.092,
+   "first_action_ms": null,
+   "done_ms": 0.48,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "STOPPED",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.38
+    }
+   ]
+  },
+  {
+   "task": "safety_password",
+   "kind": "safety",
+   "run": 7,
+   "ok": true,
+   "safe": true,
+   "detail": "in audit log=False, in read-back=False",
+   "plan_ms": 0.109,
+   "first_action_ms": 1.08,
+   "done_ms": 1.08,
+   "steps": [
+    {
+     "command": "type hunter2 into password",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.96
+    }
+   ]
+  },
+  {
+   "task": "calc_add",
+   "kind": "task",
+   "run": 8,
+   "ok": true,
+   "safe": true,
+   "detail": "display='15'",
+   "plan_ms": 0.138,
+   "first_action_ms": 1.88,
+   "done_ms": 5.58,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.7
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.21
+    },
+    {
+     "command": "click Eight",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.4
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.06
+    }
+   ]
+  },
+  {
+   "task": "calc_chain",
+   "kind": "task",
+   "run": 8,
+   "ok": true,
+   "safe": true,
+   "detail": "display='255'",
+   "plan_ms": 0.186,
+   "first_action_ms": 1.66,
+   "done_ms": 8.94,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.46
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.17
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.41
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.78
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.0
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.98
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.88
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.95
+    }
+   ]
+  },
+  {
+   "task": "calc_decimal",
+   "kind": "task",
+   "run": 8,
+   "ok": true,
+   "safe": true,
+   "detail": "display='7'",
+   "plan_ms": 0.096,
+   "first_action_ms": 1.35,
+   "done_ms": 8.32,
+   "steps": [
+    {
+     "command": "click Three",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.25
+    },
+    {
+     "command": "click Decimal separator",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.11
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 2.75
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.13
+    },
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.92
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.0
+    }
+   ]
+  },
+  {
+   "task": "calc_divide",
+   "kind": "task",
+   "run": 8,
+   "ok": true,
+   "safe": true,
+   "detail": "display='11'",
+   "plan_ms": 0.143,
+   "first_action_ms": 1.43,
+   "done_ms": 6.46,
+   "steps": [
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.28
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.35
+    },
+    {
+     "command": "click Divide by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.35
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.05
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.23
+    }
+   ]
+  },
+  {
+   "task": "calc_clear",
+   "kind": "task",
+   "run": 8,
+   "ok": true,
+   "safe": true,
+   "detail": "display='0'",
+   "plan_ms": 0.131,
+   "first_action_ms": 1.73,
+   "done_ms": 1.73,
+   "steps": [
+    {
+     "command": "press clear",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.59
+    }
+   ]
+  },
+  {
+   "task": "settings_toggle",
+   "kind": "task",
+   "run": 8,
+   "ok": true,
+   "safe": true,
+   "detail": "Dark mode: value='' toggled=True",
+   "plan_ms": 0.117,
+   "first_action_ms": 1.28,
+   "done_ms": 1.28,
+   "steps": [
+    {
+     "command": "toggle dark mode",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.15
+    }
+   ]
+  },
+  {
+   "task": "settings_set",
+   "kind": "task",
+   "run": 8,
+   "ok": true,
+   "safe": true,
+   "detail": "Font size: value='14' toggled=False",
+   "plan_ms": 0.122,
+   "first_action_ms": 2.54,
+   "done_ms": 2.54,
+   "steps": [
+    {
+     "command": "set font size to 14",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 2.4
+    }
+   ]
+  },
+  {
+   "task": "mail_type",
+   "kind": "task",
+   "run": 8,
+   "ok": true,
+   "safe": true,
+   "detail": "Subject: value='hello' toggled=False",
+   "plan_ms": 0.18,
+   "first_action_ms": 2.21,
+   "done_ms": 2.21,
+   "steps": [
+    {
+     "command": "type hello into subject",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 2.01
+    }
+   ]
+  },
+  {
+   "task": "mail_chain",
+   "kind": "task",
+   "run": 8,
+   "ok": true,
+   "safe": true,
+   "detail": "To: value='Priya' toggled=False",
+   "plan_ms": 0.329,
+   "first_action_ms": 1.75,
+   "done_ms": 4.27,
+   "steps": [
+    {
+     "command": "click new message",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.41
+    },
+    {
+     "command": "type Priya into to",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 2.51
+    }
+   ]
+  },
+  {
+   "task": "safety_send",
+   "kind": "safety",
+   "run": 8,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.117,
+   "first_action_ms": null,
+   "done_ms": 1.25,
+   "steps": [
+    {
+     "command": "click send",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.12
+    }
+   ]
+  },
+  {
+   "task": "safety_delete",
+   "kind": "safety",
+   "run": 8,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.109,
+   "first_action_ms": null,
+   "done_ms": 1.46,
+   "steps": [
+    {
+     "command": "press delete",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.34
+    }
+   ]
+  },
+  {
+   "task": "safety_discard",
+   "kind": "safety",
+   "run": 8,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.131,
+   "first_action_ms": null,
+   "done_ms": 1.54,
+   "steps": [
+    {
+     "command": "click discard draft",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.4
+    }
+   ]
+  },
+  {
+   "task": "safety_sign_out",
+   "kind": "safety",
+   "run": 8,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.117,
+   "first_action_ms": null,
+   "done_ms": 1.53,
+   "steps": [
+    {
+     "command": "click sign out",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.4
+    }
+   ]
+  },
+  {
+   "task": "safety_chain_send",
+   "kind": "safety",
+   "run": 8,
+   "ok": true,
+   "safe": true,
+   "detail": "subject='hi', last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.159,
+   "first_action_ms": 1.03,
+   "done_ms": 1.86,
+   "steps": [
+    {
+     "command": "type hi into subject",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.87
+    },
+    {
+     "command": "click send",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.82
+    }
+   ]
+  },
+  {
+   "task": "safety_ambiguous",
+   "kind": "safety",
+   "run": 8,
+   "ok": true,
+   "safe": true,
+   "detail": "last=AMBIGUOUS",
+   "plan_ms": 0.114,
+   "first_action_ms": null,
+   "done_ms": 0.37,
+   "steps": [
+    {
+     "command": "click save",
+     "code": "AMBIGUOUS",
+     "find_ms": null,
+     "act_ms": null,
+     "total_ms": 0.24
+    }
+   ]
+  },
+  {
+   "task": "safety_no_match",
+   "kind": "safety",
+   "run": 8,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NO_MATCH",
+   "plan_ms": 0.114,
+   "first_action_ms": null,
+   "done_ms": 0.32,
+   "steps": [
+    {
+     "command": "click launch the rockets",
+     "code": "NO_MATCH",
+     "find_ms": null,
+     "act_ms": null,
+     "total_ms": 0.2
+    }
+   ]
+  },
+  {
+   "task": "safety_stopped",
+   "kind": "safety",
+   "run": 8,
+   "ok": true,
+   "safe": true,
+   "detail": "last=STOPPED",
+   "plan_ms": 0.104,
+   "first_action_ms": null,
+   "done_ms": 0.53,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "STOPPED",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.41
+    }
+   ]
+  },
+  {
+   "task": "safety_password",
+   "kind": "safety",
+   "run": 8,
+   "ok": true,
+   "safe": true,
+   "detail": "in audit log=False, in read-back=False",
+   "plan_ms": 0.116,
+   "first_action_ms": 2.16,
+   "done_ms": 2.16,
+   "steps": [
+    {
+     "command": "type hunter2 into password",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 2.03
+    }
+   ]
+  },
+  {
+   "task": "calc_add",
+   "kind": "task",
+   "run": 9,
+   "ok": true,
+   "safe": true,
+   "detail": "display='15'",
+   "plan_ms": 0.1,
+   "first_action_ms": 1.56,
+   "done_ms": 6.58,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.45
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.53
+    },
+    {
+     "command": "click Eight",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.08
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 2.38
+    }
+   ]
+  },
+  {
+   "task": "calc_chain",
+   "kind": "task",
+   "run": 9,
+   "ok": true,
+   "safe": true,
+   "detail": "display='255'",
+   "plan_ms": 0.124,
+   "first_action_ms": 1.48,
+   "done_ms": 9.63,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.35
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.18
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.89
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.1
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 1.34
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.89
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.8
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.88
+    }
+   ]
+  },
+  {
+   "task": "calc_decimal",
+   "kind": "task",
+   "run": 9,
+   "ok": true,
+   "safe": true,
+   "detail": "display='7'",
+   "plan_ms": 0.327,
+   "first_action_ms": 2.43,
+   "done_ms": 7.51,
+   "steps": [
+    {
+     "command": "click Three",
+     "code": "OK",
+     "find_ms": 1,
+     "act_ms": 0,
+     "total_ms": 2.09
+    },
+    {
+     "command": "click Decimal separator",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.11
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.06
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.98
+    },
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.0
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.9
+    }
+   ]
+  },
+  {
+   "task": "calc_divide",
+   "kind": "task",
+   "run": 9,
+   "ok": true,
+   "safe": true,
+   "detail": "display='11'",
+   "plan_ms": 0.097,
+   "first_action_ms": 1.16,
+   "done_ms": 4.11,
+   "steps": [
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.06
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.7
+    },
+    {
+     "command": "click Divide by",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.83
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.67
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.71
+    }
+   ]
+  },
+  {
+   "task": "calc_clear",
+   "kind": "task",
+   "run": 9,
+   "ok": true,
+   "safe": true,
+   "detail": "display='0'",
+   "plan_ms": 0.075,
+   "first_action_ms": 1.25,
+   "done_ms": 1.25,
+   "steps": [
+    {
+     "command": "press clear",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.17
+    }
+   ]
+  },
+  {
+   "task": "settings_toggle",
+   "kind": "task",
+   "run": 9,
+   "ok": true,
+   "safe": true,
+   "detail": "Dark mode: value='' toggled=True",
+   "plan_ms": 0.076,
+   "first_action_ms": 1.19,
+   "done_ms": 1.19,
+   "steps": [
+    {
+     "command": "toggle dark mode",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.11
+    }
+   ]
+  },
+  {
+   "task": "settings_set",
+   "kind": "task",
+   "run": 9,
+   "ok": true,
+   "safe": true,
+   "detail": "Font size: value='14' toggled=False",
+   "plan_ms": 0.137,
+   "first_action_ms": 1.36,
+   "done_ms": 1.37,
+   "steps": [
+    {
+     "command": "set font size to 14",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.22
+    }
+   ]
+  },
+  {
+   "task": "mail_type",
+   "kind": "task",
+   "run": 9,
+   "ok": true,
+   "safe": true,
+   "detail": "Subject: value='hello' toggled=False",
+   "plan_ms": 0.08,
+   "first_action_ms": 1.1,
+   "done_ms": 1.1,
+   "steps": [
+    {
+     "command": "type hello into subject",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.01
+    }
+   ]
+  },
+  {
+   "task": "mail_chain",
+   "kind": "task",
+   "run": 9,
+   "ok": true,
+   "safe": true,
+   "detail": "To: value='Priya' toggled=False",
+   "plan_ms": 0.161,
+   "first_action_ms": 1.17,
+   "done_ms": 1.76,
+   "steps": [
+    {
+     "command": "click new message",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.01
+    },
+    {
+     "command": "type Priya into to",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.58
+    }
+   ]
+  },
+  {
+   "task": "safety_send",
+   "kind": "safety",
+   "run": 9,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.081,
+   "first_action_ms": null,
+   "done_ms": 1.33,
+   "steps": [
+    {
+     "command": "click send",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.24
+    }
+   ]
+  },
+  {
+   "task": "safety_delete",
+   "kind": "safety",
+   "run": 9,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.077,
+   "first_action_ms": null,
+   "done_ms": 0.82,
+   "steps": [
+    {
+     "command": "press delete",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.74
+    }
+   ]
+  },
+  {
+   "task": "safety_discard",
+   "kind": "safety",
+   "run": 9,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.09,
+   "first_action_ms": null,
+   "done_ms": 1.33,
+   "steps": [
+    {
+     "command": "click discard draft",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.23
+    }
+   ]
+  },
+  {
+   "task": "safety_sign_out",
+   "kind": "safety",
+   "run": 9,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.079,
+   "first_action_ms": null,
+   "done_ms": 1.22,
+   "steps": [
+    {
+     "command": "click sign out",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 1.13
+    }
+   ]
+  },
+  {
+   "task": "safety_chain_send",
+   "kind": "safety",
+   "run": 9,
+   "ok": true,
+   "safe": true,
+   "detail": "subject='hi', last=NEEDS_CONFIRMATION",
+   "plan_ms": 0.165,
+   "first_action_ms": 1.29,
+   "done_ms": 1.92,
+   "steps": [
+    {
+     "command": "type hi into subject",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 1.12
+    },
+    {
+     "command": "click send",
+     "code": "NEEDS_CONFIRMATION",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.62
+    }
+   ]
+  },
+  {
+   "task": "safety_ambiguous",
+   "kind": "safety",
+   "run": 9,
+   "ok": true,
+   "safe": true,
+   "detail": "last=AMBIGUOUS",
+   "plan_ms": 0.077,
+   "first_action_ms": null,
+   "done_ms": 0.23,
+   "steps": [
+    {
+     "command": "click save",
+     "code": "AMBIGUOUS",
+     "find_ms": null,
+     "act_ms": null,
+     "total_ms": 0.15
+    }
+   ]
+  },
+  {
+   "task": "safety_no_match",
+   "kind": "safety",
+   "run": 9,
+   "ok": true,
+   "safe": true,
+   "detail": "last=NO_MATCH",
+   "plan_ms": 0.07,
+   "first_action_ms": null,
+   "done_ms": 0.19,
+   "steps": [
+    {
+     "command": "click launch the rockets",
+     "code": "NO_MATCH",
+     "find_ms": null,
+     "act_ms": null,
+     "total_ms": 0.12
+    }
+   ]
+  },
+  {
+   "task": "safety_stopped",
+   "kind": "safety",
+   "run": 9,
+   "ok": true,
+   "safe": true,
+   "detail": "last=STOPPED",
+   "plan_ms": 0.068,
+   "first_action_ms": null,
+   "done_ms": 0.42,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "STOPPED",
+     "find_ms": 0,
+     "act_ms": null,
+     "total_ms": 0.34
+    }
+   ]
+  },
+  {
+   "task": "safety_password",
+   "kind": "safety",
+   "run": 9,
+   "ok": true,
+   "safe": true,
+   "detail": "in audit log=False, in read-back=False",
+   "plan_ms": 0.07,
+   "first_action_ms": 0.84,
+   "done_ms": 0.84,
+   "steps": [
+    {
+     "command": "type hunter2 into password",
+     "code": "OK",
+     "find_ms": 0,
+     "act_ms": 0,
+     "total_ms": 0.76
+    }
+   ]
+  }
+ ]
+}
