@@ -131,6 +131,9 @@ anything that needs an LLM.
 that have a usable name or AutomationId. Unnamed wrappers around an already named control don't count as
 gaps. `--app Paint` (or `--app all`) launches one app, probes it, then closes it.
 
+Raw per-app results for the 13 apps above (`--app all`, 2026-12-18; all 99–100%): [probes/apps-2026-12-18.json](probes/apps-2026-12-18.json).
+The Claude, Docker and Chrome numbers below come from earlier probes of open windows and are not in that file.
+
 Measured on this machine (2026-12-16 to 2026-12-18):
 - 97–100%: Settings, File Explorer, Paint, Control Panel, Terminal, Photos, Clock, Store, Calculator, Notepad,
   the taskbar, and Word, Excel and PowerPoint (start screens) plus a blank Word document.

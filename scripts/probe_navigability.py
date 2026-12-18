@@ -284,8 +284,18 @@ def main() -> None:
             results.append(r)
             report(r)
     if args.json:
+        from zeroclick.bench import environment
+
+        data = {
+            "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+            "command": "python scripts/probe_navigability.py " + " ".join(sys.argv[1:]),
+            "environment": environment(),
+            "metric": "addressable_pct: actionable controls with a usable name or AutomationId, as a share of "
+            "actionable controls minus unnamed wrappers around an already named control",
+            "results": results,
+        }
         with open(args.json, "w", encoding="utf-8") as fh:
-            json.dump(results, fh, indent=1, default=str)
+            json.dump(data, fh, indent=1, default=str)
         print(f"wrote {args.json}")
 
 
