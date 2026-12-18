@@ -97,6 +97,70 @@ def _top_windows() -> list[dict[str, Any]]:
     return windows
 
 
+CHROMIUM_CLASS = "Chrome_WidgetWin_1"
+COLD_MIN_ACTIONS = 10  # fewer actionable controls than this in a Chromium window: its tree is probably cold
+COLD_RETRY_S = 1.5
+COLD_RETRY_STEP_S = 0.25
+
+
+def _dedupe_content_names(infos: list[dict[str, Any]]) -> None:
+    """Chromium nests clickable Groups, so a parent and its child can get the same name from the same text.
+    Keep the name on the innermost one only; otherwise "click Back" would see two equal targets and
+    report it as ambiguous."""
+    by_id = {info["id"]: info for info in infos}
+    for info in infos:
+        parent = by_id.get(info.get("parent", ""))
+        if (
+            parent is not None
+            and info.get("name_from") == "content"
+            and parent.get("name_from") == "content"
+            and parent["name"] == info["name"]
+        ):
+            parent["name"] = ""
+            del parent["name_from"]
+
+
+def _actionable_count(infos: list[dict[str, Any]]) -> int:
+    return sum(1 for info in infos if info.get("actions"))
+
+
+CONTENT_MAX_NODES = 15  # a subtree bigger than this is a container, not one control: don't label it
+CONTENT_MAX_DEPTH = 4
+CONTENT_MAX_CHARS = 60
+
+
+def content_label(element: Any) -> str:
+    """Name an unnamed control from the text inside it, using only cached properties.
+
+    Chromium and Electron expose many clickable divs as unnamed Groups whose label sits in child Text
+    nodes. Returns "" when the subtree has no text, contains a control of its own, or is too big to
+    stand for a single control.
+    """
+    parts: list[str] = []
+    visited = 0
+    queue: list[tuple[Any, int]] = [(element, 0)]
+    while queue:
+        node, depth = queue.pop(0)  # breadth-first: the nearest text is usually the label
+        visited += 1
+        if visited > CONTENT_MAX_NODES:
+            return ""
+        if depth > 0:
+            try:
+                if any(node.GetCachedPropertyValue(_CACHED_PROPS[action]) for action in _AVAILABILITY):
+                    return ""  # it contains its own control (e.g. a named Button): that one is the target
+                name = (node.GetCachedPropertyValue(_P.NameProperty) or "").strip()
+            except Exception:
+                name = ""
+            if name and not is_icon_glyph(name) and name not in parts:
+                parts.append(name)
+        if depth < CONTENT_MAX_DEPTH:
+            children = node.GetCachedChildren()
+            for i in range(children.Length if children else 0):
+                queue.append((children.GetElement(i), depth + 1))
+    label = " ".join(parts)
+    return label if len(label) <= CONTENT_MAX_CHARS else label[: CONTENT_MAX_CHARS - 3].rstrip() + "..."
+
+
 def _cached_info(element: Any) -> dict[str, Any] | None:
     """Describe an element from cached properties, or None if it is not worth showing."""
 
@@ -113,6 +177,11 @@ def _cached_info(element: Any) -> dict[str, Any] | None:
     actions = [action for action in _AVAILABILITY if get(action)]
     if not actions and (not name or is_icon_glyph(name)):
         return None
+    name_from_content = False
+    if actions and (not name.strip() or is_icon_glyph(name)) and not get("password"):
+        label = content_label(element)
+        if label:
+            name, name_from_content = label, True
     left, top = int(rect[0]), int(rect[1])
     type_name = auto.ControlTypeNames.get(get("control_type"), "Control")
     info: dict[str, Any] = {
@@ -121,6 +190,8 @@ def _cached_info(element: Any) -> dict[str, Any] | None:
         "rect": [left, top, left + int(rect[2]), top + int(rect[3])],
         "actions": actions,
     }
+    if name_from_content:
+        info["name_from"] = "content"  # not the control's own name: taken from the text inside it
     if get("aid"):
         info["aid"] = get("aid")
     accel = get("accel") or get("access")
@@ -252,13 +323,37 @@ class Worker:
         window = self._find_window(args.get("window"))
         max_elements = int(args.get("max_elements", 150))
         max_depth = int(args.get("max_depth", 25))
+        key = self._next_key()
+        kept, infos, truncated = self._walk(window, key, max_elements, max_depth)
+        chromium = window.ClassName == CHROMIUM_CLASS
+        if chromium:
+            # Chromium/Electron builds its tree only after a UIA client asks, and drops it again when idle:
+            # measured 4 actionable controls on the first two back-to-back reads, 130+ a few seconds later.
+            deadline = time.monotonic() + COLD_RETRY_S
+            while _actionable_count(infos) < COLD_MIN_ACTIONS and time.monotonic() < deadline:
+                time.sleep(COLD_RETRY_STEP_S)
+                kept, infos, truncated = self._walk(window, key, max_elements, max_depth)
+        self._put(key, kept)
+        result: dict[str, Any] = {"snapshot": key, "window": window.Name, "elements": infos}
+        if truncated:
+            result["truncated"] = truncated  # never truncate silently
+        if chromium and _actionable_count(infos) < COLD_MIN_ACTIONS:
+            result["sparse"] = (
+                "this Chromium window exposes almost no controls; its page content may be missing "
+                "(seen with windows behind others). Bring it to the front and snapshot again, or use vision."
+            )
+        return result
+
+    @staticmethod
+    def _walk(
+        window: Any, key: str, max_elements: int, max_depth: int
+    ) -> tuple[list[Any], list[dict[str, Any]], str | None]:
         # One cross-process call fetches the whole subtree with every property we need
         # (about 10x faster than reading properties element by element).
         root = window.Element.BuildUpdatedCache(_cache_request())
         kept: list[Any] = []
         infos: list[dict[str, Any]] = []
         truncated: str | None = None
-        key = self._next_key()
         todo: list[tuple[Any, int, int | None]] = [(root, 0, None)]  # (element, depth, kept parent index)
         while todo:
             element, depth, parent = todo.pop()
@@ -280,11 +375,8 @@ class Worker:
             if children:
                 for j in reversed(range(children.Length)):  # reversed so the stack pops in reading order
                     todo.append((children.GetElement(j), depth + 1, index))
-        self._put(key, kept)
-        result: dict[str, Any] = {"snapshot": key, "window": window.Name, "elements": infos}
-        if truncated:
-            result["truncated"] = truncated  # never truncate silently
-        return result
+        _dedupe_content_names(infos)
+        return kept, infos, truncated
 
     def _element_from_point(self, x: int, y: int) -> dict[str, Any]:
         control = auto.ControlFromPoint(x, y)

@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+import time
+from typing import Any
+
 import pytest
 
 from tests.conftest import CALC, el
-from zeroclick import reflex
+from zeroclick import reflex, worker
 from zeroclick.guard import DOUBLE_TAP_S, GuardState
 from zeroclick.policy import confirmation_reason
 from zeroclick.protocol import Request, WorkerError, decode_response, encode_err, encode_ok, parse_element_id
@@ -192,3 +195,126 @@ def test_guard_human_mouse_pauses() -> None:
     g.on_human_mouse(5.0)
     assert (g.blocked_reason(5.5) or "").startswith("PAUSED")
     assert g.blocked_reason(6.1) is None
+
+
+# ---- worker: naming from content, cold Chromium trees ----------------------------------------
+
+
+class _Kids:
+    def __init__(self, items: list[_Node]) -> None:
+        self.items = items
+        self.Length = len(items)
+
+    def GetElement(self, i: int) -> _Node:
+        return self.items[i]
+
+
+class _Node:
+    """Stands in for a cached IUIAutomationElement."""
+
+    def __init__(self, name: str = "", *children: _Node, **props: Any) -> None:
+        self.props: dict[Any, Any] = {
+            worker._CACHED_PROPS["name"]: name,
+            worker._CACHED_PROPS["rect"]: (0, 0, 50, 20),
+            worker._CACHED_PROPS["offscreen"]: False,
+        }
+        for key, value in props.items():
+            self.props[worker._CACHED_PROPS[key]] = value
+        self.children = list(children)
+
+    def GetCachedPropertyValue(self, prop: Any) -> Any:
+        return self.props.get(prop)
+
+    def GetCachedChildren(self) -> _Kids | None:
+        return _Kids(self.children) if self.children else None
+
+
+def test_content_label_takes_nearest_text_first() -> None:
+    node = _Node("", _Node("", _Node("Deep")), _Node("Inbox"), _Node("12"))
+    assert worker.content_label(node) == "Inbox 12 Deep"
+
+
+def test_content_label_skips_icons_duplicates_and_big_containers() -> None:
+    assert worker.content_label(_Node("", _Node("\ue713"), _Node("Settings"), _Node("Settings"))) == "Settings"
+    big = _Node("", *[_Node(f"item {i}") for i in range(worker.CONTENT_MAX_NODES)])
+    assert worker.content_label(big) == ""
+    assert worker.content_label(_Node("")) == ""
+
+
+def test_content_label_truncates() -> None:
+    label = worker.content_label(_Node("", _Node("word " * 40)))
+    assert len(label) <= worker.CONTENT_MAX_CHARS and label.endswith("...")
+
+
+def test_cached_info_names_unnamed_clickable_group_from_content() -> None:
+    group = _Node("", _Node("Compose"), invoke=True)
+    info = worker._cached_info(group)
+    assert info is not None
+    assert info["name"] == "Compose" and info["name_from"] == "content"
+    named = worker._cached_info(_Node("Send", _Node("Compose"), invoke=True))
+    assert named is not None and named["name"] == "Send" and "name_from" not in named
+
+
+def test_cached_info_never_labels_password_fields_from_content() -> None:
+    field = _Node("", _Node("hunter2"), set_value=True, password=True)
+    info = worker._cached_info(field)
+    assert info is not None and info["name"] == "" and info["password"]
+
+
+class _Window:
+    ClassName = worker.CHROMIUM_CLASS
+    Name = "Electron app"
+
+
+def _snapshot_with_reads(monkeypatch: pytest.MonkeyPatch, reads: list[int], cls: str) -> tuple[dict[str, Any], int]:
+    w = worker.Worker()
+    window = _Window()
+    window.ClassName = cls
+    calls = 0
+
+    def fake_walk(*_: Any) -> tuple[list[Any], list[dict[str, Any]], str | None]:
+        nonlocal calls
+        n = reads[min(calls, len(reads) - 1)]
+        calls += 1
+        return [object()] * n, [{"id": f"k.{i}", "actions": ["invoke"]} for i in range(n)], None
+
+    monkeypatch.setattr(w, "_find_window", lambda _title: window)
+    monkeypatch.setattr(w, "_walk", fake_walk)
+    monkeypatch.setattr(time, "sleep", lambda _s: None)
+    return w.cmd_snapshot({}), calls
+
+
+def test_snapshot_rereads_a_cold_chromium_tree(monkeypatch: pytest.MonkeyPatch) -> None:
+    result, calls = _snapshot_with_reads(monkeypatch, [4, 4, 130], worker.CHROMIUM_CLASS)
+    assert calls == 3 and len(result["elements"]) == 130 and "sparse" not in result
+
+
+def test_snapshot_flags_a_chromium_tree_that_stays_empty(monkeypatch: pytest.MonkeyPatch) -> None:
+    ticks = iter(range(0, 1000))
+    monkeypatch.setattr(time, "monotonic", lambda: next(ticks) * 0.25)
+    result, calls = _snapshot_with_reads(monkeypatch, [2], worker.CHROMIUM_CLASS)
+    assert calls > 1 and "sparse" in result
+
+
+def test_snapshot_does_not_retry_other_apps(monkeypatch: pytest.MonkeyPatch) -> None:
+    result, calls = _snapshot_with_reads(monkeypatch, [2], "Notepad")
+    assert calls == 1 and "sparse" not in result
+
+
+def test_nested_groups_named_from_the_same_text_keep_one_name() -> None:
+    infos = [
+        {"id": "k.0", "name": "Back", "type": "Group", "actions": ["invoke"], "name_from": "content"},
+        {"id": "k.1", "name": "Back", "type": "Group", "actions": ["invoke"], "name_from": "content", "parent": "k.0"},
+        {"id": "k.2", "name": "Back", "type": "Text", "actions": [], "parent": "k.1"},
+    ]
+    worker._dedupe_content_names(infos)
+    assert infos[0]["name"] == "" and "name_from" not in infos[0]
+    assert infos[1]["name"] == "Back"
+    resolution = reflex.resolve(reflex.parse("click back"), infos)
+    assert resolution.status == "match" and resolution.best is not None and resolution.best.element["id"] == "k.1"
+
+
+def test_group_wrapping_its_own_control_is_not_named_from_content() -> None:
+    # Live case (Claude app): Group > Button "Back". Naming the Group "Back" made "click back" ambiguous.
+    assert worker.content_label(_Node("", _Node("Back", invoke=True))) == ""
+    assert worker.content_label(_Node("", _Node("", _Node("Back")), _Node("Close", toggle=True))) == ""

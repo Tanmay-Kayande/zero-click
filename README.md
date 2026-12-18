@@ -32,7 +32,7 @@ control layer exposed as a local MCP server (day 1), plus local push-to-talk voi
 
 ```powershell
 uv sync
-uv run pytest            # 56 unit/agent tests, no desktop needed
+uv run pytest            # 148 unit/agent tests, no desktop needed
 uv run python scripts/smoke.py   # live run: Calculator, a new Notepad tab, Explorer, VS Code
 ```
 
@@ -60,6 +60,10 @@ sleep 0.5 s by default (now `waitTime=0`), and per-property reads were replaced 
   Esc during the live run.
 - Not exercised: multi-monitor or mixed-DPI setups, elevated windows (UIPI blocks them by design), and apps
   without a usable tree. There is no vision fallback yet.
+- Chromium/Electron: a clickable Group with no name, whose inside is only text, takes that text as its name
+  (`name_from: "content"`). A window that shows fewer than 10 controls is read again for up to 1.5 s, because
+  Chromium builds its tree only after a client asks. If it stays that empty, the snapshot says so (`sparse`).
+  That retry was tested with fakes only: no window was cold when checked live.
 - Snapshots stop at `max_elements` (default 150) and say so. "Click this" only finds elements inside that cap.
 - Day 2: realtime voice (push-to-talk), the `say` gate, and a voice task set.
 
@@ -95,3 +99,17 @@ timed out twice (UIA stall, cause not confirmed); later commands took 387–1620
 
 Arithmetic live check: 11/11 phrases passed, including the 13-press chain
 (display 3.316455696202532, 4.5 s, about 340 ms per press because each press takes a fresh snapshot).
+
+## Navigability probe
+
+`uv run python scripts/probe_navigability.py` scores every visible window: the share of clickable controls
+that have a usable name or AutomationId. Unnamed wrappers around an already named control don't count as
+gaps. `--app Paint` (or `--app all`) launches one app, probes it, then closes it.
+
+Measured on this machine (2026-12-16 to 2026-12-18):
+- 97–100%: Settings, File Explorer, Paint, Control Panel, Terminal, Photos, Clock, Store, Calculator, Notepad,
+  the taskbar, and Word, Excel and PowerPoint (start screens) plus a blank Word document.
+- Claude desktop app: 92%. Its 34 unnamed Groups each wrap a named control.
+- Docker Desktop exposed no controls at all. Apps running as administrator (Task Manager) can't be read.
+- Two Chrome windows showed only the browser toolbar (39 controls) for 3 s of retries. Page content was
+  probably missing because they sat behind other windows (not confirmed).
