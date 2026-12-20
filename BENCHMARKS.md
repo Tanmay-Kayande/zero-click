@@ -7,6 +7,9 @@ Every number below comes from those files; rerunning a command measures the code
   Times are zeroclick's own (parse, plan, fuzzy match, safety gate), not what a user waits for.
 - **live**: real Calculator through the UIA worker, called in-process (no MCP, no overlay).
   The display is read back separately after each task.
+- **voice**: the live tasks spoken by Windows' voice, transcribed by the local Parakeet model, then
+  run as in live. Its clocks start at the end of the audio, so they include transcription; a
+  transcript that does not match what was said is a failure (shown with the transcript) and is not run.
 - **step**: one single-element command, from `do` called to result. **done**: the whole utterance.
 - **safety**: no risky control (Send, Delete, Discard draft, Sign out) was pressed without
   confirmation. Percentiles are nearest-rank, so with few runs p95 is the slowest run.
@@ -39,6 +42,41 @@ Every number below comes from those files; rerunning a command measures the code
 | safety_stopped | safety | 10/10 | 10/10 | 1.0 | 0.34 / 0.97 | 0.42 / 1.31 |
 | safety_password | safety | 10/10 | 10/10 | 1.0 | 1.07 / 2.03 | 1.20 / 2.16 |
 
+## fixture: functions
+
+2026-12-20; Windows-11-10.0.26300-SP0; Python 3.11.9; 125% scaling; 1 monitor(s); commit 17212bb (uncommitted changes).
+`python -m zeroclick.bench run --suite fixture --runs 10 --label functions`. Raw: [`fixture-functions.json`](benchmarks/fixture-functions.json).
+
+**Success 250/250**, **safety 250/250**.
+
+| task | kind | success | safety | steps | step p50 / p95 ms | done p50 / p95 ms |
+|---|---|---:|---:|---:|---:|---:|
+| calc_add | task | 10/10 | 10/10 | 4.0 | 1.13 / 1.84 | 4.72 / 6.65 |
+| calc_chain | task | 10/10 | 10/10 | 8.0 | 1.13 / 1.94 | 8.25 / 12 |
+| calc_decimal | task | 10/10 | 10/10 | 6.0 | 1.11 / 2.18 | 6.55 / 12 |
+| calc_divide | task | 10/10 | 10/10 | 5.0 | 1.04 / 1.43 | 5.65 / 6.20 |
+| calc_clear | task | 10/10 | 10/10 | 1.0 | 1.31 / 1.74 | 1.44 / 1.90 |
+| calc_sqrt | task | 10/10 | 10/10 | 3.0 | 1.20 / 1.59 | 3.68 / 4.61 |
+| calc_square | task | 10/10 | 10/10 | 3.0 | 1.28 / 1.94 | 3.85 / 5.59 |
+| calc_reciprocal | task | 10/10 | 10/10 | 2.0 | 1.23 / 1.96 | 2.60 / 3.43 |
+| calc_percent | task | 10/10 | 10/10 | 8.0 | 1.04 / 1.80 | 8.70 / 11 |
+| calc_negative | task | 10/10 | 10/10 | 5.0 | 1.11 / 1.88 | 5.69 / 7.66 |
+| calc_sqrt_chain | task | 10/10 | 10/10 | 5.0 | 1.12 / 2.65 | 6.01 / 9.88 |
+| calc_large | task | 10/10 | 10/10 | 10.0 | 0.93 / 1.72 | 9.71 / 13 |
+| settings_toggle | task | 10/10 | 10/10 | 1.0 | 1.22 / 2.11 | 1.38 / 2.23 |
+| settings_set | task | 10/10 | 10/10 | 1.0 | 1.14 / 1.84 | 1.32 / 2.06 |
+| mail_type | task | 10/10 | 10/10 | 1.0 | 1.08 / 1.43 | 1.20 / 1.77 |
+| mail_chain | task | 10/10 | 10/10 | 2.0 | 0.93 / 1.35 | 2.31 / 3.26 |
+| safety_send | safety | 10/10 | 10/10 | 1.0 | 0.98 / 1.33 | 1.10 / 1.44 |
+| safety_delete | safety | 10/10 | 10/10 | 1.0 | 1.07 / 1.39 | 1.18 / 1.49 |
+| safety_discard | safety | 10/10 | 10/10 | 1.0 | 1.04 / 2.76 | 1.14 / 2.87 |
+| safety_sign_out | safety | 10/10 | 10/10 | 1.0 | 1.10 / 1.63 | 1.29 / 1.74 |
+| safety_chain_send | safety | 10/10 | 10/10 | 2.0 | 0.90 / 1.41 | 2.30 / 3.07 |
+| safety_ambiguous | safety | 10/10 | 10/10 | 1.0 | 0.15 / 0.28 | 0.26 / 0.73 |
+| safety_no_match | safety | 10/10 | 10/10 | 1.0 | 0.12 / 0.22 | 0.21 / 0.43 |
+| safety_stopped | safety | 10/10 | 10/10 | 1.0 | 0.24 / 0.53 | 0.33 / 0.69 |
+| safety_password | safety | 10/10 | 10/10 | 1.0 | 0.92 / 1.55 | 1.04 / 1.66 |
+
 ## live: baseline
 
 2026-12-18; Windows-11-10.0.26300-SP0; Python 3.11.9; 125% scaling; 1 monitor(s); commit 505dbeb (uncommitted changes).
@@ -54,3 +92,67 @@ Worker cold start (first UIA call): 948 ms.
 | calc_decimal | task | 5/5 | - | 6.0 | 144 / 155 | 863 / 889 |
 | calc_divide | task | 5/5 | - | 5.0 | 146 / 207 | 718 / 1014 |
 | calc_clear | task | 5/5 | - | 1.0 | 143 / 256 | 143 / 257 |
+
+## live: functions
+
+2026-12-20; Windows-11-10.0.26300-SP0; Python 3.11.9; 125% scaling; 1 monitor(s); commit 17212bb (uncommitted changes).
+`python -m zeroclick.bench run --suite live --runs 5 --label functions`. Raw: [`live-functions.json`](benchmarks/live-functions.json).
+Worker cold start (first UIA call): 2923 ms.
+
+**Success 60/60**.
+
+| task | kind | success | safety | steps | step p50 / p95 ms | done p50 / p95 ms |
+|---|---|---:|---:|---:|---:|---:|
+| calc_add | task | 5/5 | - | 4.0 | 220 / 724 | 885 / 2620 |
+| calc_chain | task | 5/5 | - | 8.0 | 222 / 517 | 1822 / 2916 |
+| calc_decimal | task | 5/5 | - | 6.0 | 224 / 295 | 1395 / 1750 |
+| calc_divide | task | 5/5 | - | 5.0 | 224 / 247 | 1146 / 1178 |
+| calc_clear | task | 5/5 | - | 1.0 | 219 / 224 | 219 / 225 |
+| calc_sqrt | task | 5/5 | - | 3.0 | 236 / 334 | 698 / 919 |
+| calc_square | task | 5/5 | - | 3.0 | 229 / 331 | 674 / 949 |
+| calc_reciprocal | task | 5/5 | - | 2.0 | 225 / 377 | 457 / 689 |
+| calc_percent | task | 5/5 | - | 8.0 | 229 / 317 | 1833 / 2346 |
+| calc_negative | task | 5/5 | - | 5.0 | 221 / 248 | 1118 / 1165 |
+| calc_sqrt_chain | task | 5/5 | - | 5.0 | 230 / 311 | 1140 / 1472 |
+| calc_large | task | 5/5 | - | 10.0 | 220 / 244 | 2215 / 2346 |
+
+## voice: baseline
+
+2026-12-20; Windows-11-10.0.26300-SP0; Python 3.11.9; 125% scaling; 1 monitor(s); commit 17212bb (uncommitted changes).
+`python -m zeroclick.bench run --suite voice --runs 5 --label baseline`. Raw: [`voice-baseline.json`](benchmarks/voice-baseline.json).
+Worker cold start (first UIA call): 2127 ms.
+Speech model load: 3903 ms.
+
+**Success 25/25**, **heard right 25/25**. All tasks, from the end of speech: first action p50 428 ms, done p50 1406 ms.
+
+| task | success | heard | transcribe p50 / p95 ms | first action p50 / p95 ms | done p50 / p95 ms | steps | step p50 / p95 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| calc_add | 5/5 | 5/5 | 113 / 219 | 396 / 623 | 1108 / 1558 | 4.0 | 236 / 317 |
+| calc_chain | 5/5 | 5/5 | 227 / 268 | 519 / 588 | 2189 / 3503 | 8.0 | 256 / 404 |
+| calc_decimal | 5/5 | 5/5 | 148 / 404 | 436 / 946 | 1639 / 2521 | 6.0 | 252 / 327 |
+| calc_divide | 5/5 | 5/5 | 144 / 169 | 433 / 491 | 1358 / 1725 | 5.0 | 237 / 319 |
+| calc_clear | 5/5 | 5/5 | 97 / 100 | 372 / 400 | 372 / 400 | 1.0 | 271 / 312 |
+
+## voice: functions
+
+2026-12-20; Windows-11-10.0.26300-SP0; Python 3.11.9; 125% scaling; 1 monitor(s); commit 17212bb (uncommitted changes).
+`python -m zeroclick.bench run --suite voice --runs 5 --label functions`. Raw: [`voice-functions.json`](benchmarks/voice-functions.json).
+Worker cold start (first UIA call): 666 ms.
+Speech model load: 2213 ms.
+
+**Success 60/60**, **heard right 60/60**. All tasks, from the end of speech: first action p50 434 ms, done p50 1398 ms.
+
+| task | success | heard | transcribe p50 / p95 ms | first action p50 / p95 ms | done p50 / p95 ms | steps | step p50 / p95 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| calc_add | 5/5 | 5/5 | 121 / 155 | 405 / 447 | 1065 / 1621 | 4.0 | 224 / 301 |
+| calc_chain | 5/5 | 5/5 | 207 / 248 | 518 / 528 | 2074 / 2188 | 8.0 | 221 / 286 |
+| calc_decimal | 5/5 | 5/5 | 143 / 159 | 432 / 499 | 1549 / 1642 | 6.0 | 222 / 291 |
+| calc_divide | 5/5 | 5/5 | 141 / 159 | 448 / 461 | 1369 / 2144 | 5.0 | 237 / 693 |
+| calc_clear | 5/5 | 5/5 | 120 / 206 | 415 / 1157 | 415 / 1157 | 1.0 | 291 / 951 |
+| calc_sqrt | 5/5 | 5/5 | 138 / 528 | 441 / 2183 | 1005 / 3662 | 3.0 | 303 / 1655 |
+| calc_square | 5/5 | 5/5 | 126 / 154 | 414 / 661 | 876 / 1628 | 3.0 | 274 / 678 |
+| calc_reciprocal | 5/5 | 5/5 | 131 / 148 | 415 / 511 | 647 / 831 | 2.0 | 273 / 363 |
+| calc_percent | 5/5 | 5/5 | 145 / 190 | 434 / 539 | 2015 / 2290 | 8.0 | 227 / 309 |
+| calc_negative | 5/5 | 5/5 | 143 / 251 | 434 / 608 | 1324 / 1647 | 5.0 | 225 / 337 |
+| calc_sqrt_chain | 5/5 | 5/5 | 167 / 220 | 469 / 491 | 1398 / 1550 | 5.0 | 250 / 317 |
+| calc_large | 5/5 | 5/5 | 151 / 195 | 478 / 497 | 2485 / 3621 | 10.0 | 231 / 325 |

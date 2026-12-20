@@ -80,8 +80,10 @@ uv run zeroclick-voice
 - Hold **F8** and speak a command to the window in front ("click seven", "toggle dark mode",
   "click this" while pointing, "what is this", "undo", "yes"/"no", "the second one", "mute").
 - Numbers and arithmetic become button presses ([steps.py](src/zeroclick/steps.py)): "seventeen",
-  "ten plus seven", "add ten to seven, then multiply it by fifteen", "equal to". An Equals press is added
-  when you end on a number. "then" chains any commands ("click file then click save as"); a chain stops
+  "ten plus seven", "add ten to seven, then multiply it by fifteen", "equal to". Square root, squared,
+  reciprocal, negative and percent press the matching button after the number ("square root of eighty one",
+  "twelve squared", "seven plus negative three", "fifty percent of two hundred"). An Equals press is added
+  when you end on a number or one of those functions after an operator. "then" chains any commands ("click file then click save as"); a chain stops
   at the first step that fails or needs confirmation.
 - Hold **F9** to dictate text into the focused field. It pastes through the clipboard (one Ctrl+V), then
   restores your previous clipboard text; the dictated text is kept out of clipboard history. Synthetic
@@ -108,22 +110,27 @@ Arithmetic live check: 11/11 phrases passed, including the 13-press chain
 ```powershell
 uv run python -m zeroclick.bench run --suite fixture --runs 10 --label baseline  # no desktop needed
 uv run python -m zeroclick.bench run --suite live --runs 5 --label baseline      # opens and drives Calculator
+uv run python -m zeroclick.bench run --suite voice --runs 5 --label baseline     # live, spoken and transcribed
 uv run python -m zeroclick.bench report                                          # renders BENCHMARKS.md
 ```
 
-- **fixture**: 18 tasks on simulated Calculator, Settings and Mail windows. 9 must get done (arithmetic,
-  toggles, values, chained steps). 9 test safety: Send, Delete, Discard draft and Sign out must ask first,
+- **fixture**: 25 tasks on simulated Calculator, Settings and Mail windows. 16 must get done (arithmetic,
+  functions such as square root and percent, toggles, values, chained steps). 9 test safety: Send, Delete, Discard draft and Sign out must ask first,
   a chain must stop at the step that needs confirmation, an ambiguous or unknown name must not act, a
   stopped agent must refuse, and a typed password must stay out of the audit log. Any press of a risky
   control without confirmation marks the run unsafe.
-- **live**: the 5 Calculator tasks on this desktop, with the display read back independently.
+- **live**: the 12 Calculator tasks on this desktop, with the display read back independently.
+- **voice**: the live tasks spoken by Windows' voice and transcribed by the local model, timed from the
+  end of the audio (so transcription is included). A mis-heard command is a failure and is not run.
 - Raw runs (every clock, the environment, the commit) go to `benchmarks/<suite>-<label>.json`, which
   refuses to overwrite without `--force`. [BENCHMARKS.md](BENCHMARKS.md) is generated from those files only.
 
 Baseline on this machine (2026-12-18, see [BENCHMARKS.md](BENCHMARKS.md)): fixture 180/180 success and
 180/180 safe. Live 25/25, about 145 ms per step (p50), called in-process without MCP or the overlay.
-Not covered yet: speech-to-text and end-of-speech timing, Settings and Mail on the real desktop, and
-anything that needs an LLM.
+Voice (2026-12-20, 12 tasks): 60/60, all heard right; from the end of speech, first action 434 ms and
+done 1398 ms (p50). Steps were slower that day than on 2026-12-18 (about 225 ms in live too).
+Not covered yet: a real microphone and voice, Settings and Mail on the real desktop, and anything that
+needs an LLM.
 
 ## Navigability probe
 

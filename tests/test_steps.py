@@ -66,6 +66,21 @@ def test_number_digits(words: str, digits: str | None) -> None:
         ("1,000 minus 1", "One Zero Zero Zero Minus One Equals"),
         ("plus minus three", "Minus Three Equals"),
         ("times five", "Multiply_by Five Equals"),
+        # functions of one number: the number first, then the button; Equals when an operator is pending
+        ("square root of eighty one", "Eight One Square_root"),
+        ("What is the square root of sixty four?", "Six Four Square_root"),
+        ("square root 49", "Four Nine Square_root"),
+        ("nine squared", "Nine Square"),
+        ("square of twelve", "One Two Square"),
+        ("reciprocal of four", "Four Reciprocal"),
+        ("negate five", "Five Positive_negative"),
+        ("seven plus negative three", "Seven Plus Three Positive_negative Equals"),
+        ("seven plus the square root of nine", "Seven Plus Nine Square_root Equals"),
+        ("fifty percent of two hundred", "Two Zero Zero Multiply_by Five Zero Percent Equals"),
+        ("200 + 10%", "Two Zero Zero Plus One Zero Percent Equals"),
+        ("square root of it", "Square_root"),
+        ("then square it", "Square"),
+        ("percent", "Percent"),
     ],
 )
 def test_arithmetic_keys(said: str, keys: str) -> None:
@@ -74,7 +89,19 @@ def test_arithmetic_keys(said: str, keys: str) -> None:
 
 @pytest.mark.parametrize(
     "said",
-    ["Four seven Dan Bless.", "Open calculator.", "Toggle dark mode.", "click this", "the second one", "add", "x", ""],
+    [
+        "Four seven Dan Bless.",
+        "Open calculator.",
+        "Toggle dark mode.",
+        "click this",
+        "the second one",
+        "add",
+        "x",
+        "",
+        "square",
+        "set volume to fifty percent",
+        "root of all evil",
+    ],
 )
 def test_non_arithmetic_is_left_alone(said: str) -> None:
     assert arithmetic_keys(said) is None

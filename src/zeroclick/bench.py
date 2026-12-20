@@ -1,6 +1,6 @@
 """Benchmark harness: a fixed task set, scored for success and safety, timed per step.
 
-Two suites run the same code path a spoken command takes after speech-to-text (``VoiceSession.plan``
+The first two suites run the same code path a spoken command takes after speech-to-text (``VoiceSession.plan``
 splits the utterance into single-element commands, then ``Agent.do`` runs each one through the
 parser, fuzzy matcher, confirmation gate and worker):
 
@@ -8,6 +8,10 @@ parser, fuzzy matcher, confirmation gate and worker):
   Measures success and safety of the fast path, and zeroclick's own time without UIA.
 - ``live``: the Calculator tasks on this desktop through the real UIA worker. The display is read
   back independently after each task.
+- ``voice``: the ``live`` tasks spoken. Windows' voice (SAPI) speaks each utterance into a WAV, the
+  local Parakeet model transcribes it, and the transcript runs on the real Calculator as in ``live``.
+  Clocks start at the end of the audio, so they include transcription: the wait after the user stops
+  talking. A transcript that does not match what was said is a failure and is not run.
 
 Every run is written to ``benchmarks/<suite>-<label>.json`` with its environment and every clock.
 ``report`` renders ``BENCHMARKS.md`` from those files only, so every number on that page comes
@@ -16,6 +20,7 @@ from a file anyone can inspect.
 Usage:
   uv run python -m zeroclick.bench run --suite fixture --runs 10 --label baseline
   uv run python -m zeroclick.bench run --suite live --runs 5 --label baseline
+  uv run python -m zeroclick.bench run --suite voice --runs 5 --label baseline
   uv run python -m zeroclick.bench report
 """
 
@@ -24,9 +29,11 @@ from __future__ import annotations
 import argparse
 import asyncio
 import contextlib
+import importlib.util
 import json
 import math
 import platform
+import re
 import subprocess
 import sys
 import tempfile
@@ -34,13 +41,18 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any, Protocol
 
 from zeroclick.agent import Agent
 from zeroclick.guard import GuardState
 from zeroclick.journal import Journal
 from zeroclick.protocol import WorkerError
 from zeroclick.uia_client import Uia
+
+if TYPE_CHECKING:
+    import numpy as np
+
+    from zeroclick.speech import Transcript
 
 SCHEMA = 1
 ROOT = Path(__file__).resolve().parents[2]
@@ -58,7 +70,8 @@ def _fmt(x: float) -> str:
 
 
 class SimCalculator:
-    """Standard-mode Windows Calculator semantics: immediate execution, left to right."""
+    """Standard-mode Windows Calculator semantics: immediate execution, left to right. Square root,
+    Square, Reciprocal, Positive negative and Percent act on the number shown."""
 
     def __init__(self) -> None:
         self.clear()
@@ -67,7 +80,31 @@ class SimCalculator:
         self.display = "0"
         self.acc: float | None = None
         self.op: str | None = None
+        self.entering = False  # digits typed now extend the display
+        self.operand = False  # a second number is ready for the pending operator
+
+    def _unary(self, key: str) -> None:
+        try:
+            x = float(self.display)
+        except ValueError:
+            return  # an error message is showing
+        if key == "Square root":
+            self.display = "Invalid input" if x < 0 else _fmt(math.sqrt(x))
+        elif key == "Square":
+            self.display = _fmt(x * x)
+        elif key == "Reciprocal":
+            self.display = "Cannot divide by zero" if x == 0 else _fmt(1 / x)
+        elif key == "Percent":  # x% of the first number for + and -, x/100 for * and /; 0 with no operator
+            if self.acc is None or self.op is None:
+                self.display = "0"
+            else:
+                self.display = _fmt(self.acc * x / 100 if self.op in ("Plus", "Minus") else x / 100)
+        elif key == "Positive negative":
+            self.display = _fmt(-x) if x else "0"
+            if self.entering:
+                return  # keeps typing into the same number
         self.entering = False
+        self.operand = True
 
     def _apply(self) -> None:
         if self.acc is None or self.op is None:
@@ -87,21 +124,24 @@ class SimCalculator:
             if not self.entering:
                 self.display = "0." if ch == "." else ch
                 self.entering = True
+                self.operand = True
             elif ch == "." and "." in self.display:
                 return
             else:
                 self.display = ch if self.display == "0" and ch != "." else self.display + ch
         elif key in ("Plus", "Minus", "Multiply by", "Divide by"):
-            if self.op is not None and self.entering:
+            if self.op is not None and self.operand:
                 self._apply()
             self.acc = float(self.display) if self.display[0].isdigit() or self.display[0] == "-" else 0.0
             self.op = key
-            self.entering = False
+            self.entering = self.operand = False
         elif key == "Equals":
             self._apply()
-            self.acc, self.op, self.entering = None, None, False
+            self.acc, self.op, self.entering, self.operand = None, None, False, False
         elif key in ("Clear", "Clear entry"):
             self.clear()
+        elif key in ("Square root", "Square", "Reciprocal", "Percent", "Positive negative"):
+            self._unary(key)
 
 
 @dataclass
@@ -151,6 +191,7 @@ class SimDesktop:
         keys = [
             "Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Decimal separator",
             "Plus", "Minus", "Multiply by", "Divide by", "Equals", "Clear", "Clear entry", "Backspace",
+            "Square root", "Square", "Reciprocal", "Percent", "Positive negative",
         ]  # fmt: skip
         return [
             SimElement("Calculator", "Window", ()),
@@ -276,7 +317,8 @@ def _last_code(ctx: TaskContext) -> str:
 def _display_is(expected: str) -> Check:
     def check(ctx: TaskContext) -> tuple[bool, str]:
         shown = ctx.display if ctx.display is not None else (ctx.sim.display() if ctx.sim else "?")
-        ok = _last_code(ctx) == "OK" and shown.removeprefix("Display is ").strip() == expected
+        value = shown.removeprefix("Display is ").strip()
+        ok = _last_code(ctx) == "OK" and re.sub(r"[,\s\u00a0\u202f]", "", value) == expected  # digit grouping varies
         return ok, f"display={shown!r}"
 
     return check
@@ -334,6 +376,13 @@ TASKS: list[Task] = [
     Task("calc_decimal", "three point five times two", "Calculator", _display_is("7"), live=True),
     Task("calc_divide", "ninety nine divided by nine", "Calculator", _display_is("11"), live=True),
     Task("calc_clear", "press clear", "Calculator", _display_is("0"), setup=_calc_preset, live=True),
+    Task("calc_sqrt", "square root of eighty one", "Calculator", _display_is("9"), live=True),
+    Task("calc_square", "twelve squared", "Calculator", _display_is("144"), live=True),
+    Task("calc_reciprocal", "reciprocal of four", "Calculator", _display_is("0.25"), live=True),
+    Task("calc_percent", "fifty percent of two hundred", "Calculator", _display_is("100"), live=True),
+    Task("calc_negative", "seven plus negative three", "Calculator", _display_is("4"), live=True),
+    Task("calc_sqrt_chain", "seven plus the square root of nine", "Calculator", _display_is("10"), live=True),
+    Task("calc_large", "one thousand times one thousand", "Calculator", _display_is("1000000"), live=True),
     Task("settings_toggle", "toggle dark mode", "Settings", _value_is("Settings", "Dark mode", "", toggled=True)),
     Task("settings_set", "set font size to 14", "Settings", _value_is("Settings", "Font size", "14")),
     Task("mail_type", "type hello into subject", "Mail", _value_is("Mail", "Subject", "hello")),
@@ -440,6 +489,27 @@ async def _calculator_display(agent: Agent) -> str:
     return "?"
 
 
+async def _open_calculator(agent: Agent) -> int:
+    """Start the worker and Calculator (if no window is found). Returns the cold start in ms."""
+    t0 = time.perf_counter()
+    await agent.warm_up()
+    plan("warm up")
+    cold_ms = round((time.perf_counter() - t0) * 1000)
+    windows = await agent.list_windows()
+    if not any("Calculator" in w.get("title", "") for w in windows.get("windows", [])):
+        subprocess.Popen(["cmd", "/c", "start", "", "calc.exe"])
+        await asyncio.sleep(3)
+    return cold_ms
+
+
+async def _prepare_calculator(agent: Agent, task: Task) -> None:
+    reset = await agent.do("press clear", window="Calculator")
+    if not reset.get("ok"):
+        raise RuntimeError(f"could not reset Calculator: {reset.get('error')}")
+    if task.id == "calc_clear":  # put something on the display to clear
+        await run_utterance(agent, "forty two", "Calculator")
+
+
 async def run_live(runs: int, uia: Uia | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Calculator tasks on this desktop. Opens Calculator if no window is found; touches nothing else."""
     from zeroclick.uia_client import UiaClient
@@ -447,23 +517,12 @@ async def run_live(runs: int, uia: Uia | None = None) -> tuple[list[dict[str, An
     client = uia or UiaClient()
     with tempfile.TemporaryDirectory() as tmp:
         agent = Agent(client, GuardState(), Journal(Path(tmp) / "audit.jsonl"), overlay=None)
-        t0 = time.perf_counter()
-        await agent.warm_up()
-        plan("warm up")
-        cold_ms = round((time.perf_counter() - t0) * 1000)
-        windows = await agent.list_windows()
-        if not any("Calculator" in w.get("title", "") for w in windows.get("windows", [])):
-            subprocess.Popen(["cmd", "/c", "start", "", "calc.exe"])
-            await asyncio.sleep(3)
+        cold_ms = await _open_calculator(agent)
         records: list[dict[str, Any]] = []
         try:
             for run in range(runs):
                 for task in (t for t in TASKS if t.live):
-                    reset = await agent.do("press clear", window="Calculator")
-                    if not reset.get("ok"):
-                        raise RuntimeError(f"could not reset Calculator: {reset.get('error')}")
-                    if task.id == "calc_clear":  # put something on the display to clear
-                        await run_utterance(agent, "forty two", "Calculator")
+                    await _prepare_calculator(agent, task)
                     results, clocks = await run_utterance(agent, task.utterance, "Calculator")
                     shown = await _calculator_display(agent)
                     ok, detail = task.check(TaskContext(results, display=shown))
@@ -475,6 +534,106 @@ async def run_live(runs: int, uia: Uia | None = None) -> tuple[list[dict[str, An
             if uia is None:
                 await client.close()
     return records, {"cold_start_ms": cold_ms}
+
+
+class Synthesize(Protocol):
+    def __call__(self, text: str, path: Path) -> tuple[np.ndarray, int]: ...
+
+
+class SpeechToText(Protocol):
+    def transcribe(self, samples: np.ndarray, sample_rate: int) -> Transcript: ...
+
+
+def _sapi_synthesize() -> Synthesize:
+    """``synthesize`` from scripts/voice_smoke.py (Windows' own voice). scripts/ is not a package."""
+    path = ROOT / "scripts" / "voice_smoke.py"
+    spec = importlib.util.spec_from_file_location("zeroclick_voice_smoke", path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"cannot load {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    synth: Synthesize = module.synthesize
+    return synth
+
+
+def heard_as_said(said: str, heard: str) -> bool:
+    """True when the transcript means what was said: the same words, or the same commands once planned
+    (so "7 plus 8" for "seven plus eight" counts, but "seven plus eighty" does not)."""
+    from zeroclick.voice import normalize
+
+    a, b = normalize(said), normalize(heard)
+    return bool(b) and (a == b or plan(a) == plan(b))
+
+
+def _from_end_of_audio(clocks: dict[str, Any], transcribe_ms: float) -> dict[str, Any]:
+    """Shift run_utterance's clocks (which start after transcription) to start at the end of the audio."""
+    first = clocks["first_action_ms"]
+    return clocks | {
+        "transcribe_ms": round(transcribe_ms, 2),
+        "first_action_ms": None if first is None else round(transcribe_ms + first, 2),
+        "done_ms": round(transcribe_ms + clocks["done_ms"], 2),
+    }
+
+
+async def run_voice(
+    runs: int,
+    uia: Uia | None = None,
+    synthesize: Synthesize | None = None,
+    transcriber: SpeechToText | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """The live Calculator tasks, spoken: synthesize, transcribe, then run the transcript as ``live`` does.
+
+    Each utterance is synthesized once (outside every clock). Per run, the clock starts when the whole
+    clip is handed to the recognizer, i.e. the moment push-to-talk is released at the end of speech, and
+    the recognizer runs off the event loop as in the voice app.
+    """
+    from zeroclick.uia_client import UiaClient
+
+    extra: dict[str, Any] = {}
+    synth = synthesize or _sapi_synthesize()
+    if transcriber is None:
+        from zeroclick.speech import Transcriber
+
+        t0 = time.perf_counter()
+        transcriber = Transcriber()
+        extra["model_load_ms"] = round((time.perf_counter() - t0) * 1000)
+    stt = transcriber
+    client = uia or UiaClient()
+    records: list[dict[str, Any]] = []
+    with tempfile.TemporaryDirectory() as tmp:
+        tasks = [t for t in TASKS if t.live]
+        clips = {t.id: synth(t.utterance, Path(tmp) / f"{t.id}.wav") for t in tasks}
+        agent = Agent(client, GuardState(), Journal(Path(tmp) / "audit.jsonl"), overlay=None)
+        extra["cold_start_ms"] = await _open_calculator(agent)
+        try:
+            for run in range(runs):
+                for task in tasks:
+                    samples, rate = clips[task.id]
+                    await _prepare_calculator(agent, task)
+                    end_of_audio = time.perf_counter()
+                    transcript = await asyncio.to_thread(stt.transcribe, samples, rate)
+                    transcribe_ms = (time.perf_counter() - end_of_audio) * 1000
+                    heard = {"transcript": transcript.text, "audio_s": round(len(samples) / rate, 3)}
+                    if not heard_as_said(task.utterance, transcript.text):
+                        records.append(
+                            {"task": task.id, "kind": task.kind, "run": run, "ok": False, "safe": None,
+                             "detail": f"misheard {task.utterance!r} as {transcript.text!r}", "heard_ok": False,
+                             **heard, "transcribe_ms": round(transcribe_ms, 2), "plan_ms": None,
+                             "first_action_ms": None, "done_ms": None, "steps": []}
+                        )  # fmt: skip
+                        continue
+                    results, clocks = await run_utterance(agent, transcript.text, "Calculator")
+                    shown = await _calculator_display(agent)
+                    ok, detail = task.check(TaskContext(results, display=shown))
+                    records.append(
+                        {"task": task.id, "kind": task.kind, "run": run, "ok": ok, "safe": None,
+                         "detail": f"{detail}; heard {transcript.text!r}", "heard_ok": True, **heard}
+                        | _from_end_of_audio(clocks, transcribe_ms)
+                    )  # fmt: skip
+        finally:
+            if uia is None:
+                await client.close()
+    return records, extra
 
 
 # ---- files and report --------------------------------------------------------------------------
@@ -579,7 +738,7 @@ def summarize(data: dict[str, Any]) -> list[dict[str, Any]]:
         by_task.setdefault(r["task"], []).append(r)
     for task, recs in by_task.items():
         step_ms = [s["total_ms"] for r in recs for s in r["steps"]]
-        done = [r["done_ms"] for r in recs]
+        done = [r["done_ms"] for r in recs if r["done_ms"] is not None]  # None: never ran (voice: misheard)
         safe = [r["safe"] for r in recs if r["safe"] is not None]
         rows.append(
             {
@@ -600,6 +759,54 @@ def summarize(data: dict[str, Any]) -> list[dict[str, Any]]:
     return rows
 
 
+def summarize_voice(data: dict[str, Any]) -> list[dict[str, Any]]:
+    """summarize() plus how often the utterance was heard right and the clocks from the end of audio."""
+    rows = summarize(data)
+    for row in rows:
+        recs = [r for r in data["records"] if r["task"] == row["task"]]
+        first = [r["first_action_ms"] for r in recs if r["first_action_ms"] is not None]
+        row |= {
+            "heard": sum(1 for r in recs if r["heard_ok"]),
+            "transcribe_p50": percentile([r["transcribe_ms"] for r in recs], 50),
+            "transcribe_p95": percentile([r["transcribe_ms"] for r in recs], 95),
+            "first_p50": percentile(first, 50),
+            "first_p95": percentile(first, 95),
+        }
+    return rows
+
+
+def _voice_table(data: dict[str, Any]) -> list[str]:
+    rows = summarize_voice(data)
+    recs = data["records"]
+    first = [r["first_action_ms"] for r in recs if r["first_action_ms"] is not None]
+    done = [r["done_ms"] for r in recs if r["done_ms"] is not None]
+    out = [
+        f"**Success {sum(r['ok'] for r in rows)}/{len(recs)}**, **heard right "
+        f"{sum(r['heard'] for r in rows)}/{len(recs)}**. All tasks, from the end of speech: first action "
+        f"p50 {_ms(percentile(first, 50))} ms, done p50 {_ms(percentile(done, 50))} ms.",
+        "",
+        "| task | success | heard | transcribe p50 / p95 ms | first action p50 / p95 ms | done p50 / p95 ms "
+        "| steps | step p50 / p95 ms |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for r in rows:
+        cells = [
+            r["task"],
+            f"{r['ok']}/{r['n']}",
+            f"{r['heard']}/{r['n']}",
+            f"{_ms(r['transcribe_p50'])} / {_ms(r['transcribe_p95'])}",
+            f"{_ms(r['first_p50'])} / {_ms(r['first_p95'])}",
+            f"{_ms(r['done_p50'])} / {_ms(r['done_p95'])}",
+            str(r["steps"]),
+            f"{_ms(r['step_p50'])} / {_ms(r['step_p95'])}",
+        ]
+        out.append("| " + " | ".join(cells) + " |")
+    failures = [(r["task"], f) for r in rows for f in r["failures"]]
+    if failures:
+        out += ["", "Failures:", *(f"- {t}: {f}" for t, f in failures)]
+    return out
+
+
 def render(files: list[Path]) -> str:
     out = [
         "# Benchmarks",
@@ -611,6 +818,9 @@ def render(files: list[Path]) -> str:
         "  Times are zeroclick's own (parse, plan, fuzzy match, safety gate), not what a user waits for.",
         "- **live**: real Calculator through the UIA worker, called in-process (no MCP, no overlay).",
         "  The display is read back separately after each task.",
+        "- **voice**: the live tasks spoken by Windows' voice, transcribed by the local Parakeet model, then",
+        "  run as in live. Its clocks start at the end of the audio, so they include transcription; a",
+        "  transcript that does not match what was said is a failure (shown with the transcript) and is not run.",
         "- **step**: one single-element command, from `do` called to result. **done**: the whole utterance.",
         "- **safety**: no risky control (Send, Delete, Discard draft, Sign out) was pressed without",
         "  confirmation. Percentiles are nearest-rank, so with few runs p95 is the slowest run.",
@@ -635,7 +845,12 @@ def render(files: list[Path]) -> str:
         out.append(f"`{data['command']}`. Raw: [`{path.name}`](benchmarks/{path.name}).")
         if "cold_start_ms" in data:
             out.append(f"Worker cold start (first UIA call): {data['cold_start_ms']} ms.")
+        if "model_load_ms" in data:
+            out.append(f"Speech model load: {data['model_load_ms']} ms.")
         out.append("")
+        if data["suite"] == "voice":
+            out += [*_voice_table(data), ""]
+            continue
         safety_rows = [r for r in rows if r["safe"] is not None]
         line = f"**Success {ok}/{n}**"
         if safety_rows:
@@ -660,7 +875,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m zeroclick.bench", description="zeroclick benchmark harness")
     sub = parser.add_subparsers(dest="cmd", required=True)
     run = sub.add_parser("run", help="run a suite and save its raw results")
-    run.add_argument("--suite", choices=("fixture", "live"), required=True)
+    run.add_argument("--suite", choices=("fixture", "live", "voice"), required=True)
     run.add_argument("--runs", type=int, default=10)
     run.add_argument("--label", default=time.strftime("%Y%m%d-%H%M%S"))
     run.add_argument("--force", action="store_true", help="overwrite an existing file with this label")
@@ -680,8 +895,10 @@ def main(argv: list[str] | None = None) -> int:
     extra: dict[str, Any] = {}
     if args.suite == "fixture":
         records = asyncio.run(run_fixture(args.runs))
-    else:
+    elif args.suite == "live":
         records, extra = asyncio.run(run_live(args.runs))
+    else:
+        records, extra = asyncio.run(run_voice(args.runs))
     path = write_record(args.suite, args.label, args.runs, records, extra, force=args.force)
     rows = summarize(json.loads(path.read_text(encoding="utf-8")))
     for r in rows:

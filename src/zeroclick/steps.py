@@ -3,6 +3,9 @@
 - Arithmetic: "add ten to seven, then multiply it by fifteen" -> click One, Zero, Plus, Seven, ...
   Button names are those of Windows Calculator (and most calculators): digits spelled out, Plus,
   Minus, Multiply by, Divide by, Equals, Decimal separator.
+- Functions of one number act on the number before them, as the Calculator buttons do:
+  "square root of eighty one" -> Eight, One, Square root; "twelve squared", "reciprocal of four",
+  "negative three", "fifty percent of two hundred" -> Two, Zero, Zero, Multiply by, Five, Zero, Percent.
 - Spoken numbers: "seventeen", "one seven", "twenty five", "three point five", "1,000".
 - Chained steps: "click file then click save as" -> two commands.
 """
@@ -35,6 +38,12 @@ OPERATORS = {
     "over": "Divide by", "divide": "Divide by", "divided": "Divide by",
     "equals": "Equals", "equal": "Equals", "makes": "Equals",
 }  # fmt: skip
+# Calculator buttons that act on the number already shown. The words are the planner's own tokens:
+# rewrites below turn spoken forms ("square root of x", "negative x") into "x <token>".
+UNARY = {
+    "_sqrt_": "Square root", "_square_": "Square", "squared": "Square", "_recip_": "Reciprocal",
+    "_neg_": "Positive negative", "percent": "Percent",
+}  # fmt: skip
 FILLER = {
     "okay", "ok", "alright", "please", "do", "calculate", "compute", "what", "what's", "whats", "is", "the",
     "a", "it", "that", "this", "everything", "result", "answer", "and", "then", "now", "again", "so", "um",
@@ -45,6 +54,17 @@ _NUM = r"(?:\d+(?:\.\d+)?|" + "|".join(sorted(NUMBER_WORDS, key=len, reverse=Tru
 _NUM += "|".join(sorted(NUMBER_WORDS, key=len, reverse=True)) + r"))*"
 _CURRENT = r"(?:it|that|this|everything|the result|the answer)"
 _REWRITES = [
+    # functions of one number: the number goes first, then the button ("square root of nine" -> "nine _sqrt_")
+    (re.compile(rf"\bsquare root (?:of )?({_NUM})\b"), r"\1 _sqrt_"),
+    (re.compile(rf"\bsquare root(?: of {_CURRENT})?"), "_sqrt_"),
+    (re.compile(rf"\bsquare (?:of )?({_NUM})\b"), r"\1 _square_"),
+    (re.compile(rf"\bsquare {_CURRENT}\b"), "_square_"),
+    (re.compile(rf"\breciprocal (?:of )?({_NUM})\b"), r"\1 _recip_"),
+    (re.compile(rf"\breciprocal(?: of {_CURRENT})?"), "_recip_"),
+    (re.compile(rf"\b(?:negative|negate) ({_NUM})\b"), r"\1 _neg_"),
+    (re.compile(rf"\bnegate(?: {_CURRENT})?"), "_neg_"),
+    # "fifty percent of two hundred" -> "two hundred times fifty percent" (Calculator's x * y %)
+    (re.compile(rf"\b({_NUM}) percent of ({_NUM})\b"), r"\2 times \1 percent"),
     # "add ten to seven" -> "seven plus ten"; "add ten to it" -> "plus ten"
     (re.compile(rf"\badd ({_NUM}) to ({_NUM})\b"), r"\2 plus \1"),
     (re.compile(rf"\badd ({_NUM}) to {_CURRENT}\b"), r"plus \1"),
@@ -64,6 +84,7 @@ _SYMBOLS = [
     (re.compile(r"[*\u00d7]"), " times "),
     (re.compile(r"[/\u00f7]"), " over "),
     (re.compile(r"="), " equals "),
+    (re.compile(r"%"), " percent "),
 ]
 _STEP_SPLIT = re.compile(r"\s*(?:,\s*)?\b(?:and then|after that|then)\b\s*|\s*;\s*")
 
@@ -159,6 +180,10 @@ def arithmetic_keys(text: str) -> list[str] | None:
                 keys[-1] = key  # "plus minus": the last operator wins, as on a calculator
             else:
                 keys.append(key)
+        elif word in UNARY:
+            if not flush():
+                return None
+            keys.append(UNARY[word])
         elif word == "and" and pending and pending[-1] in SCALES:
             continue  # "one hundred and five" is one number
         elif word in FILLER:
@@ -171,9 +196,9 @@ def arithmetic_keys(text: str) -> list[str] | None:
     if not saw_number:
         operator_words = [w for w in normalized.split() if w in OPERATORS]
         if keys and all(w in BARE_OPERATORS for w in operator_words):
-            return keys  # "equal to", "divide": operator buttons alone
+            return keys  # "equal to", "divide", "square root of it": buttons that act on what is shown
         return None
-    if saw_operator and keys[-1] in [*DIGIT_NAMES, "Decimal separator"]:
+    if saw_operator and keys[-1] in [*DIGIT_NAMES, "Decimal separator", *UNARY.values()]:
         keys.append("Equals")
     return keys
 

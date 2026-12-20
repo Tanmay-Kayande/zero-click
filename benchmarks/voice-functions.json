@@ -1,0 +1,3142 @@
+{
+ "schema": 1,
+ "suite": "voice",
+ "label": "functions",
+ "created": "2026-12-20T21:41:49+0530",
+ "command": "python -m zeroclick.bench run --suite voice --runs 5 --label functions",
+ "runs": 5,
+ "environment": {
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.11.9",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+  "commit": "17212bb",
+  "dirty": true,
+  "scaling_percent": 125,
+  "monitors": 1
+ },
+ "model_load_ms": 2213,
+ "cold_start_ms": 666,
+ "records": [
+  {
+   "task": "calc_add",
+   "kind": "task",
+   "run": 0,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 15'; heard 'Seven plus eight.'",
+   "heard_ok": true,
+   "transcript": "Seven plus eight.",
+   "audio_s": 1.9,
+   "plan_ms": 0.168,
+   "first_action_ms": 400.55,
+   "done_ms": 1044.9,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 257,
+     "act_ms": 11,
+     "total_ms": 273.43
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 198,
+     "act_ms": 14,
+     "total_ms": 217.34
+    },
+    {
+     "command": "click Eight",
+     "code": "OK",
+     "find_ms": 191,
+     "act_ms": 11,
+     "total_ms": 207.53
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 200,
+     "act_ms": 14,
+     "total_ms": 219.45
+    }
+   ],
+   "transcribe_ms": 126.94
+  },
+  {
+   "task": "calc_chain",
+   "kind": "task",
+   "run": 0,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 255'; heard 'Add ten to seven, then multiply it by fifteen.'",
+   "heard_ok": true,
+   "transcript": "Add ten to seven, then multiply it by fifteen.",
+   "audio_s": 3.99,
+   "plan_ms": 0.257,
+   "first_action_ms": 517.77,
+   "done_ms": 2073.8,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 259,
+     "act_ms": 14,
+     "total_ms": 277.61
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 224,
+     "act_ms": 17,
+     "total_ms": 245.58
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 199,
+     "act_ms": 14,
+     "total_ms": 218.44
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 207,
+     "act_ms": 11,
+     "total_ms": 223.38
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 196,
+     "act_ms": 15,
+     "total_ms": 215.99
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 200,
+     "act_ms": 12,
+     "total_ms": 216.69
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 202,
+     "act_ms": 11,
+     "total_ms": 217.51
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 200,
+     "act_ms": 14,
+     "total_ms": 218.39
+    }
+   ],
+   "transcribe_ms": 239.9
+  },
+  {
+   "task": "calc_decimal",
+   "kind": "task",
+   "run": 0,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 7'; heard 'three point five times two.'",
+   "heard_ok": true,
+   "transcript": "three point five times two.",
+   "audio_s": 2.47,
+   "plan_ms": 0.153,
+   "first_action_ms": 408.72,
+   "done_ms": 1499.18,
+   "steps": [
+    {
+     "command": "click Three",
+     "code": "OK",
+     "find_ms": 251,
+     "act_ms": 12,
+     "total_ms": 266.95
+    },
+    {
+     "command": "click Decimal separator",
+     "code": "OK",
+     "find_ms": 199,
+     "act_ms": 13,
+     "total_ms": 217.05
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 198,
+     "act_ms": 12,
+     "total_ms": 214.78
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 207,
+     "act_ms": 15,
+     "total_ms": 227.4
+    },
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 190,
+     "act_ms": 11,
+     "total_ms": 206.86
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 206,
+     "act_ms": 13,
+     "total_ms": 224.34
+    }
+   ],
+   "transcribe_ms": 141.61
+  },
+  {
+   "task": "calc_divide",
+   "kind": "task",
+   "run": 0,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 11'; heard 'ninety nine divided by nine.'",
+   "heard_ok": true,
+   "transcript": "ninety nine divided by nine.",
+   "audio_s": 2.54,
+   "plan_ms": 0.158,
+   "first_action_ms": 425.49,
+   "done_ms": 1970.12,
+   "steps": [
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 264,
+     "act_ms": 15,
+     "total_ms": 283.95
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 195,
+     "act_ms": 13,
+     "total_ms": 214.03
+    },
+    {
+     "command": "click Divide by",
+     "code": "OK",
+     "find_ms": 267,
+     "act_ms": 47,
+     "total_ms": 320.06
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 675,
+     "act_ms": 13,
+     "total_ms": 693.45
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 206,
+     "act_ms": 82,
+     "total_ms": 317.06
+    }
+   ],
+   "transcribe_ms": 141.37
+  },
+  {
+   "task": "calc_clear",
+   "kind": "task",
+   "run": 0,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 0'; heard 'Press clear.'",
+   "heard_ok": true,
+   "transcript": "Press clear.",
+   "audio_s": 1.635,
+   "plan_ms": 0.126,
+   "first_action_ms": 441.3,
+   "done_ms": 441.3,
+   "steps": [
+    {
+     "command": "Press clear.",
+     "code": "OK",
+     "find_ms": 299,
+     "act_ms": 17,
+     "total_ms": 321.66
+    }
+   ],
+   "transcribe_ms": 119.5
+  },
+  {
+   "task": "calc_sqrt",
+   "kind": "task",
+   "run": 0,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 9'; heard 'Square root of eighty one.'",
+   "heard_ok": true,
+   "transcript": "Square root of eighty one.",
+   "audio_s": 2.22,
+   "plan_ms": 0.226,
+   "first_action_ms": 2182.62,
+   "done_ms": 2892.12,
+   "steps": [
+    {
+     "command": "click Eight",
+     "code": "OK",
+     "find_ms": 1630,
+     "act_ms": 19,
+     "total_ms": 1654.54
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 329,
+     "act_ms": 16,
+     "total_ms": 350.84
+    },
+    {
+     "command": "click Square root",
+     "code": "OK",
+     "find_ms": 302,
+     "act_ms": 51,
+     "total_ms": 358.55
+    }
+   ],
+   "transcribe_ms": 527.85
+  },
+  {
+   "task": "calc_square",
+   "kind": "task",
+   "run": 0,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 144'; heard 'twelve squared.'",
+   "heard_ok": true,
+   "transcript": "twelve squared.",
+   "audio_s": 1.78,
+   "plan_ms": 0.151,
+   "first_action_ms": 566.3,
+   "done_ms": 1212.39,
+   "steps": [
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 390,
+     "act_ms": 16,
+     "total_ms": 412.46
+    },
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 286,
+     "act_ms": 17,
+     "total_ms": 309.23
+    },
+    {
+     "command": "click Square",
+     "code": "OK",
+     "find_ms": 291,
+     "act_ms": 39,
+     "total_ms": 336.84
+    }
+   ],
+   "transcribe_ms": 153.68
+  },
+  {
+   "task": "calc_reciprocal",
+   "kind": "task",
+   "run": 0,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 0.25'; heard 'Reciprocal of four.'",
+   "heard_ok": true,
+   "transcript": "Reciprocal of four.",
+   "audio_s": 1.96,
+   "plan_ms": 0.133,
+   "first_action_ms": 511.35,
+   "done_ms": 831.08,
+   "steps": [
+    {
+     "command": "click Four",
+     "code": "OK",
+     "find_ms": 338,
+     "act_ms": 19,
+     "total_ms": 362.94
+    },
+    {
+     "command": "click Reciprocal",
+     "code": "OK",
+     "find_ms": 288,
+     "act_ms": 26,
+     "total_ms": 319.71
+    }
+   ],
+   "transcribe_ms": 148.27
+  },
+  {
+   "task": "calc_percent",
+   "kind": "task",
+   "run": 0,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 100'; heard 'fifty percent of two hundred'",
+   "heard_ok": true,
+   "transcript": "fifty percent of two hundred",
+   "audio_s": 2.555,
+   "plan_ms": 0.202,
+   "first_action_ms": 538.81,
+   "done_ms": 2289.5,
+   "steps": [
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 328,
+     "act_ms": 15,
+     "total_ms": 348.53
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 285,
+     "act_ms": 19,
+     "total_ms": 310.15
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 249,
+     "act_ms": 13,
+     "total_ms": 266.54
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 207,
+     "act_ms": 15,
+     "total_ms": 226.74
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 213,
+     "act_ms": 12,
+     "total_ms": 230.2
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 232,
+     "act_ms": 13,
+     "total_ms": 248.76
+    },
+    {
+     "command": "click Percent",
+     "code": "OK",
+     "find_ms": 208,
+     "act_ms": 16,
+     "total_ms": 229.1
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 220,
+     "act_ms": 14,
+     "total_ms": 239.13
+    }
+   ],
+   "transcribe_ms": 190.07
+  },
+  {
+   "task": "calc_negative",
+   "kind": "task",
+   "run": 0,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 4'; heard 'Seven plus negative three.'",
+   "heard_ok": true,
+   "transcript": "Seven plus negative three.",
+   "audio_s": 2.4,
+   "plan_ms": 0.142,
+   "first_action_ms": 520.96,
+   "done_ms": 1461.26,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 315,
+     "act_ms": 16,
+     "total_ms": 336.51
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 242,
+     "act_ms": 18,
+     "total_ms": 264.6
+    },
+    {
+     "command": "click Three",
+     "code": "OK",
+     "find_ms": 218,
+     "act_ms": 11,
+     "total_ms": 233.8
+    },
+    {
+     "command": "click Positive negative",
+     "code": "OK",
+     "find_ms": 209,
+     "act_ms": 10,
+     "total_ms": 224.87
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 199,
+     "act_ms": 13,
+     "total_ms": 217.0
+    }
+   ],
+   "transcribe_ms": 184.3
+  },
+  {
+   "task": "calc_sqrt_chain",
+   "kind": "task",
+   "run": 0,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 10'; heard 'Seven plus the square root of nine.'",
+   "heard_ok": true,
+   "transcript": "Seven plus the square root of nine.",
+   "audio_s": 2.815,
+   "plan_ms": 0.17,
+   "first_action_ms": 468.77,
+   "done_ms": 1466.65,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 298,
+     "act_ms": 13,
+     "total_ms": 316.84
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 221,
+     "act_ms": 17,
+     "total_ms": 243.62
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 207,
+     "act_ms": 20,
+     "total_ms": 244.29
+    },
+    {
+     "command": "click Square root",
+     "code": "OK",
+     "find_ms": 227,
+     "act_ms": 27,
+     "total_ms": 259.84
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 229,
+     "act_ms": 16,
+     "total_ms": 250.1
+    }
+   ],
+   "transcribe_ms": 151.75
+  },
+  {
+   "task": "calc_large",
+   "kind": "task",
+   "run": 0,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 10,00,000'; heard 'One thousand times one thousand.'",
+   "heard_ok": true,
+   "transcript": "One thousand times one thousand.",
+   "audio_s": 2.71,
+   "plan_ms": 0.212,
+   "first_action_ms": 477.66,
+   "done_ms": 2484.56,
+   "steps": [
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 282,
+     "act_ms": 13,
+     "total_ms": 300.18
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 197,
+     "act_ms": 13,
+     "total_ms": 215.55
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 198,
+     "act_ms": 13,
+     "total_ms": 215.74
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 220,
+     "act_ms": 12,
+     "total_ms": 236.71
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 198,
+     "act_ms": 16,
+     "total_ms": 219.8
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 214,
+     "act_ms": 11,
+     "total_ms": 230.76
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 202,
+     "act_ms": 11,
+     "total_ms": 218.83
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 204,
+     "act_ms": 10,
+     "total_ms": 220.52
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 208,
+     "act_ms": 14,
+     "total_ms": 227.2
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 202,
+     "act_ms": 15,
+     "total_ms": 221.72
+    }
+   ],
+   "transcribe_ms": 177.26
+  },
+  {
+   "task": "calc_add",
+   "kind": "task",
+   "run": 1,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 15'; heard 'Seven plus eight.'",
+   "heard_ok": true,
+   "transcript": "Seven plus eight.",
+   "audio_s": 1.9,
+   "plan_ms": 0.128,
+   "first_action_ms": 395.51,
+   "done_ms": 1048.12,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 272,
+     "act_ms": 13,
+     "total_ms": 290.38
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 197,
+     "act_ms": 16,
+     "total_ms": 217.95
+    },
+    {
+     "command": "click Eight",
+     "code": "OK",
+     "find_ms": 200,
+     "act_ms": 12,
+     "total_ms": 217.48
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 197,
+     "act_ms": 15,
+     "total_ms": 217.15
+    }
+   ],
+   "transcribe_ms": 105.0
+  },
+  {
+   "task": "calc_chain",
+   "kind": "task",
+   "run": 1,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 255'; heard 'Add ten to seven, then multiply it by fifteen.'",
+   "heard_ok": true,
+   "transcript": "Add ten to seven, then multiply it by fifteen.",
+   "audio_s": 3.99,
+   "plan_ms": 0.203,
+   "first_action_ms": 526.0,
+   "done_ms": 2187.85,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 260,
+     "act_ms": 12,
+     "total_ms": 277.92
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 208,
+     "act_ms": 18,
+     "total_ms": 230.69
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 233,
+     "act_ms": 15,
+     "total_ms": 253.31
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 255,
+     "act_ms": 13,
+     "total_ms": 273.73
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 213,
+     "act_ms": 17,
+     "total_ms": 235.01
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 213,
+     "act_ms": 11,
+     "total_ms": 229.66
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 208,
+     "act_ms": 14,
+     "total_ms": 226.61
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 193,
+     "act_ms": 14,
+     "total_ms": 212.78
+    }
+   ],
+   "transcribe_ms": 247.87
+  },
+  {
+   "task": "calc_decimal",
+   "kind": "task",
+   "run": 1,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 7'; heard 'three point five times two.'",
+   "heard_ok": true,
+   "transcript": "three point five times two.",
+   "audio_s": 2.47,
+   "plan_ms": 0.159,
+   "first_action_ms": 417.55,
+   "done_ms": 1522.83,
+   "steps": [
+    {
+     "command": "click Three",
+     "code": "OK",
+     "find_ms": 275,
+     "act_ms": 12,
+     "total_ms": 291.41
+    },
+    {
+     "command": "click Decimal separator",
+     "code": "OK",
+     "find_ms": 199,
+     "act_ms": 11,
+     "total_ms": 214.89
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 201,
+     "act_ms": 12,
+     "total_ms": 218.35
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 201,
+     "act_ms": 16,
+     "total_ms": 222.38
+    },
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 208,
+     "act_ms": 11,
+     "total_ms": 225.17
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 205,
+     "act_ms": 14,
+     "total_ms": 224.46
+    }
+   ],
+   "transcribe_ms": 125.95
+  },
+  {
+   "task": "calc_divide",
+   "kind": "task",
+   "run": 1,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 11'; heard 'ninety nine divided by nine.'",
+   "heard_ok": true,
+   "transcript": "ninety nine divided by nine.",
+   "audio_s": 2.54,
+   "plan_ms": 0.171,
+   "first_action_ms": 427.85,
+   "done_ms": 1365.86,
+   "steps": [
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 275,
+     "act_ms": 11,
+     "total_ms": 291.57
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 214,
+     "act_ms": 12,
+     "total_ms": 232.23
+    },
+    {
+     "command": "click Divide by",
+     "code": "OK",
+     "find_ms": 199,
+     "act_ms": 13,
+     "total_ms": 218.03
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 217,
+     "act_ms": 14,
+     "total_ms": 236.82
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 231,
+     "act_ms": 14,
+     "total_ms": 250.9
+    }
+   ],
+   "transcribe_ms": 136.1
+  },
+  {
+   "task": "calc_clear",
+   "kind": "task",
+   "run": 1,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 0'; heard 'Press clear.'",
+   "heard_ok": true,
+   "transcript": "Press clear.",
+   "audio_s": 1.635,
+   "plan_ms": 0.124,
+   "first_action_ms": 383.52,
+   "done_ms": 383.52,
+   "steps": [
+    {
+     "command": "Press clear.",
+     "code": "OK",
+     "find_ms": 274,
+     "act_ms": 12,
+     "total_ms": 290.75
+    }
+   ],
+   "transcribe_ms": 92.64
+  },
+  {
+   "task": "calc_sqrt",
+   "kind": "task",
+   "run": 1,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 9'; heard 'Square root of eighty one.'",
+   "heard_ok": true,
+   "transcript": "Square root of eighty one.",
+   "audio_s": 2.22,
+   "plan_ms": 0.151,
+   "first_action_ms": 408.33,
+   "done_ms": 861.85,
+   "steps": [
+    {
+     "command": "click Eight",
+     "code": "OK",
+     "find_ms": 267,
+     "act_ms": 12,
+     "total_ms": 284.38
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 195,
+     "act_ms": 11,
+     "total_ms": 212.03
+    },
+    {
+     "command": "click Square root",
+     "code": "OK",
+     "find_ms": 203,
+     "act_ms": 33,
+     "total_ms": 241.47
+    }
+   ],
+   "transcribe_ms": 123.8
+  },
+  {
+   "task": "calc_square",
+   "kind": "task",
+   "run": 1,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 144'; heard 'twelve squared.'",
+   "heard_ok": true,
+   "transcript": "twelve squared.",
+   "audio_s": 1.78,
+   "plan_ms": 0.126,
+   "first_action_ms": 398.84,
+   "done_ms": 839.46,
+   "steps": [
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 257,
+     "act_ms": 11,
+     "total_ms": 273.65
+    },
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 197,
+     "act_ms": 14,
+     "total_ms": 216.07
+    },
+    {
+     "command": "click Square",
+     "code": "OK",
+     "find_ms": 191,
+     "act_ms": 29,
+     "total_ms": 224.53
+    }
+   ],
+   "transcribe_ms": 125.06
+  },
+  {
+   "task": "calc_reciprocal",
+   "kind": "task",
+   "run": 1,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 0.25'; heard 'Reciprocal of four.'",
+   "heard_ok": true,
+   "transcript": "Reciprocal of four.",
+   "audio_s": 1.96,
+   "plan_ms": 0.115,
+   "first_action_ms": 414.62,
+   "done_ms": 645.82,
+   "steps": [
+    {
+     "command": "click Four",
+     "code": "OK",
+     "find_ms": 284,
+     "act_ms": 13,
+     "total_ms": 301.61
+    },
+    {
+     "command": "click Reciprocal",
+     "code": "OK",
+     "find_ms": 212,
+     "act_ms": 14,
+     "total_ms": 231.19
+    }
+   ],
+   "transcribe_ms": 112.89
+  },
+  {
+   "task": "calc_percent",
+   "kind": "task",
+   "run": 1,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 100'; heard 'fifty percent of two hundred'",
+   "heard_ok": true,
+   "transcript": "fifty percent of two hundred",
+   "audio_s": 2.555,
+   "plan_ms": 0.171,
+   "first_action_ms": 434.42,
+   "done_ms": 2033.7,
+   "steps": [
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 253,
+     "act_ms": 12,
+     "total_ms": 269.8
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 190,
+     "act_ms": 11,
+     "total_ms": 205.95
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 222,
+     "act_ms": 13,
+     "total_ms": 240.91
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 228,
+     "act_ms": 17,
+     "total_ms": 251.18
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 207,
+     "act_ms": 10,
+     "total_ms": 222.3
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 198,
+     "act_ms": 12,
+     "total_ms": 214.66
+    },
+    {
+     "command": "click Percent",
+     "code": "OK",
+     "find_ms": 209,
+     "act_ms": 17,
+     "total_ms": 231.29
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 212,
+     "act_ms": 16,
+     "total_ms": 232.92
+    }
+   ],
+   "transcribe_ms": 164.44
+  },
+  {
+   "task": "calc_negative",
+   "kind": "task",
+   "run": 1,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 4'; heard 'Seven plus negative three.'",
+   "heard_ok": true,
+   "transcript": "Seven plus negative three.",
+   "audio_s": 2.4,
+   "plan_ms": 0.165,
+   "first_action_ms": 434.48,
+   "done_ms": 1298.51,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 276,
+     "act_ms": 11,
+     "total_ms": 292.27
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 193,
+     "act_ms": 17,
+     "total_ms": 215.9
+    },
+    {
+     "command": "click Three",
+     "code": "OK",
+     "find_ms": 200,
+     "act_ms": 12,
+     "total_ms": 218.04
+    },
+    {
+     "command": "click Positive negative",
+     "code": "OK",
+     "find_ms": 198,
+     "act_ms": 10,
+     "total_ms": 214.36
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 196,
+     "act_ms": 15,
+     "total_ms": 215.68
+    }
+   ],
+   "transcribe_ms": 142.04
+  },
+  {
+   "task": "calc_sqrt_chain",
+   "kind": "task",
+   "run": 1,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 10'; heard 'Seven plus the square root of nine.'",
+   "heard_ok": true,
+   "transcript": "Seven plus the square root of nine.",
+   "audio_s": 2.815,
+   "plan_ms": 0.178,
+   "first_action_ms": 444.24,
+   "done_ms": 1397.71,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 250,
+     "act_ms": 13,
+     "total_ms": 267.93
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 206,
+     "act_ms": 14,
+     "total_ms": 226.2
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 210,
+     "act_ms": 12,
+     "total_ms": 226.48
+    },
+    {
+     "command": "click Square root",
+     "code": "OK",
+     "find_ms": 221,
+     "act_ms": 28,
+     "total_ms": 254.48
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 225,
+     "act_ms": 16,
+     "total_ms": 246.28
+    }
+   ],
+   "transcribe_ms": 176.12
+  },
+  {
+   "task": "calc_large",
+   "kind": "task",
+   "run": 1,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 10,00,000'; heard 'One thousand times one thousand.'",
+   "heard_ok": true,
+   "transcript": "One thousand times one thousand.",
+   "audio_s": 2.71,
+   "plan_ms": 0.156,
+   "first_action_ms": 427.52,
+   "done_ms": 2445.11,
+   "steps": [
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 279,
+     "act_ms": 14,
+     "total_ms": 297.94
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 196,
+     "act_ms": 13,
+     "total_ms": 214.43
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 197,
+     "act_ms": 12,
+     "total_ms": 214.81
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 195,
+     "act_ms": 12,
+     "total_ms": 211.43
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 194,
+     "act_ms": 15,
+     "total_ms": 214.17
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 207,
+     "act_ms": 14,
+     "total_ms": 226.4
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 209,
+     "act_ms": 13,
+     "total_ms": 227.38
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 239,
+     "act_ms": 11,
+     "total_ms": 255.13
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 213,
+     "act_ms": 12,
+     "total_ms": 229.99
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 202,
+     "act_ms": 17,
+     "total_ms": 223.79
+    }
+   ],
+   "transcribe_ms": 129.42
+  },
+  {
+   "task": "calc_add",
+   "kind": "task",
+   "run": 2,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 15'; heard 'Seven plus eight.'",
+   "heard_ok": true,
+   "transcript": "Seven plus eight.",
+   "audio_s": 1.9,
+   "plan_ms": 0.133,
+   "first_action_ms": 446.71,
+   "done_ms": 1620.54,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 273,
+     "act_ms": 13,
+     "total_ms": 291.67
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 225,
+     "act_ms": 30,
+     "total_ms": 260.04
+    },
+    {
+     "command": "click Eight",
+     "code": "OK",
+     "find_ms": 614,
+     "act_ms": 15,
+     "total_ms": 634.76
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 256,
+     "act_ms": 17,
+     "total_ms": 279.01
+    }
+   ],
+   "transcribe_ms": 154.89
+  },
+  {
+   "task": "calc_chain",
+   "kind": "task",
+   "run": 2,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 255'; heard 'Add ten to seven, then multiply it by fifteen.'",
+   "heard_ok": true,
+   "transcript": "Add ten to seven, then multiply it by fifteen.",
+   "audio_s": 3.99,
+   "plan_ms": 0.166,
+   "first_action_ms": 489.24,
+   "done_ms": 2017.22,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 269,
+     "act_ms": 12,
+     "total_ms": 285.74
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 191,
+     "act_ms": 14,
+     "total_ms": 211.03
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 205,
+     "act_ms": 14,
+     "total_ms": 224.1
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 198,
+     "act_ms": 12,
+     "total_ms": 215.12
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 207,
+     "act_ms": 17,
+     "total_ms": 229.22
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 198,
+     "act_ms": 11,
+     "total_ms": 215.42
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 200,
+     "act_ms": 11,
+     "total_ms": 215.37
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 198,
+     "act_ms": 14,
+     "total_ms": 217.66
+    }
+   ],
+   "transcribe_ms": 203.33
+  },
+  {
+   "task": "calc_decimal",
+   "kind": "task",
+   "run": 2,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 7'; heard 'three point five times two.'",
+   "heard_ok": true,
+   "transcript": "three point five times two.",
+   "audio_s": 2.47,
+   "plan_ms": 0.168,
+   "first_action_ms": 499.17,
+   "done_ms": 1636.09,
+   "steps": [
+    {
+     "command": "click Three",
+     "code": "OK",
+     "find_ms": 319,
+     "act_ms": 16,
+     "total_ms": 340.48
+    },
+    {
+     "command": "click Decimal separator",
+     "code": "OK",
+     "find_ms": 243,
+     "act_ms": 14,
+     "total_ms": 261.87
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 207,
+     "act_ms": 11,
+     "total_ms": 222.89
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 202,
+     "act_ms": 14,
+     "total_ms": 220.95
+    },
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 193,
+     "act_ms": 12,
+     "total_ms": 210.07
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 202,
+     "act_ms": 13,
+     "total_ms": 221.09
+    }
+   ],
+   "transcribe_ms": 158.51
+  },
+  {
+   "task": "calc_divide",
+   "kind": "task",
+   "run": 2,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 11'; heard 'ninety nine divided by nine.'",
+   "heard_ok": true,
+   "transcript": "ninety nine divided by nine.",
+   "audio_s": 2.54,
+   "plan_ms": 0.176,
+   "first_action_ms": 448.57,
+   "done_ms": 1369.4,
+   "steps": [
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 269,
+     "act_ms": 15,
+     "total_ms": 289.2
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 219,
+     "act_ms": 12,
+     "total_ms": 235.65
+    },
+    {
+     "command": "click Divide by",
+     "code": "OK",
+     "find_ms": 220,
+     "act_ms": 16,
+     "total_ms": 241.15
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 204,
+     "act_ms": 11,
+     "total_ms": 221.74
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 201,
+     "act_ms": 15,
+     "total_ms": 222.25
+    }
+   ],
+   "transcribe_ms": 159.19
+  },
+  {
+   "task": "calc_clear",
+   "kind": "task",
+   "run": 2,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 0'; heard 'Press clear.'",
+   "heard_ok": true,
+   "transcript": "Press clear.",
+   "audio_s": 1.635,
+   "plan_ms": 0.12,
+   "first_action_ms": 384.33,
+   "done_ms": 384.33,
+   "steps": [
+    {
+     "command": "Press clear.",
+     "code": "OK",
+     "find_ms": 266,
+     "act_ms": 14,
+     "total_ms": 285.57
+    }
+   ],
+   "transcribe_ms": 98.63
+  },
+  {
+   "task": "calc_sqrt",
+   "kind": "task",
+   "run": 2,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 9'; heard 'Square root of eighty one.'",
+   "heard_ok": true,
+   "transcript": "Square root of eighty one.",
+   "audio_s": 2.22,
+   "plan_ms": 0.144,
+   "first_action_ms": 414.2,
+   "done_ms": 871.59,
+   "steps": [
+    {
+     "command": "click Eight",
+     "code": "OK",
+     "find_ms": 266,
+     "act_ms": 11,
+     "total_ms": 282.09
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 197,
+     "act_ms": 13,
+     "total_ms": 215.88
+    },
+    {
+     "command": "click Square root",
+     "code": "OK",
+     "find_ms": 201,
+     "act_ms": 35,
+     "total_ms": 241.5
+    }
+   ],
+   "transcribe_ms": 131.96
+  },
+  {
+   "task": "calc_square",
+   "kind": "task",
+   "run": 2,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 144'; heard 'twelve squared.'",
+   "heard_ok": true,
+   "transcript": "twelve squared.",
+   "audio_s": 1.78,
+   "plan_ms": 0.125,
+   "first_action_ms": 402.93,
+   "done_ms": 876.34,
+   "steps": [
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 251,
+     "act_ms": 12,
+     "total_ms": 267.59
+    },
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 205,
+     "act_ms": 15,
+     "total_ms": 225.81
+    },
+    {
+     "command": "click Square",
+     "code": "OK",
+     "find_ms": 215,
+     "act_ms": 26,
+     "total_ms": 247.58
+    }
+   ],
+   "transcribe_ms": 135.21
+  },
+  {
+   "task": "calc_reciprocal",
+   "kind": "task",
+   "run": 2,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 0.25'; heard 'Reciprocal of four.'",
+   "heard_ok": true,
+   "transcript": "Reciprocal of four.",
+   "audio_s": 1.96,
+   "plan_ms": 0.134,
+   "first_action_ms": 403.78,
+   "done_ms": 629.71,
+   "steps": [
+    {
+     "command": "click Four",
+     "code": "OK",
+     "find_ms": 257,
+     "act_ms": 10,
+     "total_ms": 272.66
+    },
+    {
+     "command": "click Reciprocal",
+     "code": "OK",
+     "find_ms": 206,
+     "act_ms": 15,
+     "total_ms": 225.92
+    }
+   ],
+   "transcribe_ms": 130.98
+  },
+  {
+   "task": "calc_percent",
+   "kind": "task",
+   "run": 2,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 100'; heard 'fifty percent of two hundred'",
+   "heard_ok": true,
+   "transcript": "fifty percent of two hundred",
+   "audio_s": 2.555,
+   "plan_ms": 0.151,
+   "first_action_ms": 423.92,
+   "done_ms": 2002.61,
+   "steps": [
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 261,
+     "act_ms": 13,
+     "total_ms": 278.37
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 195,
+     "act_ms": 11,
+     "total_ms": 210.95
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 198,
+     "act_ms": 10,
+     "total_ms": 213.36
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 194,
+     "act_ms": 15,
+     "total_ms": 214.13
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 242,
+     "act_ms": 19,
+     "total_ms": 265.92
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 221,
+     "act_ms": 11,
+     "total_ms": 237.63
+    },
+    {
+     "command": "click Percent",
+     "code": "OK",
+     "find_ms": 203,
+     "act_ms": 13,
+     "total_ms": 221.72
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 196,
+     "act_ms": 14,
+     "total_ms": 214.93
+    }
+   ],
+   "transcribe_ms": 145.39
+  },
+  {
+   "task": "calc_negative",
+   "kind": "task",
+   "run": 2,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 4'; heard 'Seven plus negative three.'",
+   "heard_ok": true,
+   "transcript": "Seven plus negative three.",
+   "audio_s": 2.4,
+   "plan_ms": 0.213,
+   "first_action_ms": 423.97,
+   "done_ms": 1323.99,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 284,
+     "act_ms": 11,
+     "total_ms": 299.63
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 197,
+     "act_ms": 17,
+     "total_ms": 220.46
+    },
+    {
+     "command": "click Three",
+     "code": "OK",
+     "find_ms": 219,
+     "act_ms": 13,
+     "total_ms": 237.01
+    },
+    {
+     "command": "click Positive negative",
+     "code": "OK",
+     "find_ms": 206,
+     "act_ms": 10,
+     "total_ms": 221.4
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 203,
+     "act_ms": 13,
+     "total_ms": 221.12
+    }
+   ],
+   "transcribe_ms": 124.12
+  },
+  {
+   "task": "calc_sqrt_chain",
+   "kind": "task",
+   "run": 2,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 10'; heard 'Seven plus the square root of nine.'",
+   "heard_ok": true,
+   "transcript": "Seven plus the square root of nine.",
+   "audio_s": 2.815,
+   "plan_ms": 0.201,
+   "first_action_ms": 463.42,
+   "done_ms": 1395.87,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 282,
+     "act_ms": 13,
+     "total_ms": 300.35
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 216,
+     "act_ms": 16,
+     "total_ms": 238.27
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 237,
+     "act_ms": 12,
+     "total_ms": 254.78
+    },
+    {
+     "command": "click Square root",
+     "code": "OK",
+     "find_ms": 199,
+     "act_ms": 26,
+     "total_ms": 230.05
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 189,
+     "act_ms": 15,
+     "total_ms": 209.33
+    }
+   ],
+   "transcribe_ms": 162.86
+  },
+  {
+   "task": "calc_large",
+   "kind": "task",
+   "run": 2,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 10,00,000'; heard 'One thousand times one thousand.'",
+   "heard_ok": true,
+   "transcript": "One thousand times one thousand.",
+   "audio_s": 2.71,
+   "plan_ms": 0.2,
+   "first_action_ms": 421.14,
+   "done_ms": 2474.71,
+   "steps": [
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 270,
+     "act_ms": 10,
+     "total_ms": 284.98
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 202,
+     "act_ms": 11,
+     "total_ms": 218.42
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 205,
+     "act_ms": 11,
+     "total_ms": 220.88
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 197,
+     "act_ms": 12,
+     "total_ms": 213.5
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 204,
+     "act_ms": 14,
+     "total_ms": 222.75
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 203,
+     "act_ms": 14,
+     "total_ms": 221.65
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 243,
+     "act_ms": 14,
+     "total_ms": 262.24
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 231,
+     "act_ms": 11,
+     "total_ms": 247.42
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 199,
+     "act_ms": 11,
+     "total_ms": 215.66
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 212,
+     "act_ms": 14,
+     "total_ms": 230.98
+    }
+   ],
+   "transcribe_ms": 135.95
+  },
+  {
+   "task": "calc_add",
+   "kind": "task",
+   "run": 3,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 15'; heard 'Seven plus eight.'",
+   "heard_ok": true,
+   "transcript": "Seven plus eight.",
+   "audio_s": 1.9,
+   "plan_ms": 0.121,
+   "first_action_ms": 404.93,
+   "done_ms": 1065.38,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 280,
+     "act_ms": 11,
+     "total_ms": 295.75
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 194,
+     "act_ms": 15,
+     "total_ms": 213.87
+    },
+    {
+     "command": "click Eight",
+     "code": "OK",
+     "find_ms": 204,
+     "act_ms": 13,
+     "total_ms": 223.48
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 204,
+     "act_ms": 13,
+     "total_ms": 223.07
+    }
+   ],
+   "transcribe_ms": 109.05
+  },
+  {
+   "task": "calc_chain",
+   "kind": "task",
+   "run": 3,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 255'; heard 'Add ten to seven, then multiply it by fifteen.'",
+   "heard_ok": true,
+   "transcript": "Add ten to seven, then multiply it by fifteen.",
+   "audio_s": 3.99,
+   "plan_ms": 0.2,
+   "first_action_ms": 501.34,
+   "done_ms": 2050.76,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 277,
+     "act_ms": 12,
+     "total_ms": 294.03
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 197,
+     "act_ms": 15,
+     "total_ms": 216.57
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 203,
+     "act_ms": 10,
+     "total_ms": 218.16
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 200,
+     "act_ms": 11,
+     "total_ms": 214.88
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 198,
+     "act_ms": 16,
+     "total_ms": 219.75
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 202,
+     "act_ms": 10,
+     "total_ms": 218.9
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 205,
+     "act_ms": 12,
+     "total_ms": 221.27
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 222,
+     "act_ms": 13,
+     "total_ms": 239.82
+    }
+   ],
+   "transcribe_ms": 207.1
+  },
+  {
+   "task": "calc_decimal",
+   "kind": "task",
+   "run": 3,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 7'; heard 'three point five times two.'",
+   "heard_ok": true,
+   "transcript": "three point five times two.",
+   "audio_s": 2.47,
+   "plan_ms": 0.156,
+   "first_action_ms": 431.55,
+   "done_ms": 1549.41,
+   "steps": [
+    {
+     "command": "click Three",
+     "code": "OK",
+     "find_ms": 272,
+     "act_ms": 12,
+     "total_ms": 288.53
+    },
+    {
+     "command": "click Decimal separator",
+     "code": "OK",
+     "find_ms": 194,
+     "act_ms": 11,
+     "total_ms": 210.77
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 237,
+     "act_ms": 11,
+     "total_ms": 253.59
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 200,
+     "act_ms": 14,
+     "total_ms": 220.6
+    },
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 194,
+     "act_ms": 13,
+     "total_ms": 212.49
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 201,
+     "act_ms": 14,
+     "total_ms": 220.36
+    }
+   ],
+   "transcribe_ms": 142.86
+  },
+  {
+   "task": "calc_divide",
+   "kind": "task",
+   "run": 3,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 11'; heard 'ninety nine divided by nine.'",
+   "heard_ok": true,
+   "transcript": "ninety nine divided by nine.",
+   "audio_s": 2.54,
+   "plan_ms": 0.167,
+   "first_action_ms": 448.01,
+   "done_ms": 2143.76,
+   "steps": [
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 288,
+     "act_ms": 13,
+     "total_ms": 306.18
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 217,
+     "act_ms": 13,
+     "total_ms": 234.26
+    },
+    {
+     "command": "click Divide by",
+     "code": "OK",
+     "find_ms": 233,
+     "act_ms": 16,
+     "total_ms": 254.5
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 215,
+     "act_ms": 11,
+     "total_ms": 231.25
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 945,
+     "act_ms": 23,
+     "total_ms": 975.7
+    }
+   ],
+   "transcribe_ms": 141.66
+  },
+  {
+   "task": "calc_clear",
+   "kind": "task",
+   "run": 3,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 0'; heard 'Press clear.'",
+   "heard_ok": true,
+   "transcript": "Press clear.",
+   "audio_s": 1.635,
+   "plan_ms": 0.221,
+   "first_action_ms": 1157.09,
+   "done_ms": 1157.09,
+   "steps": [
+    {
+     "command": "Press clear.",
+     "code": "OK",
+     "find_ms": 917,
+     "act_ms": 28,
+     "total_ms": 950.83
+    }
+   ],
+   "transcribe_ms": 206.03
+  },
+  {
+   "task": "calc_sqrt",
+   "kind": "task",
+   "run": 3,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 9'; heard 'Square root of eighty one.'",
+   "heard_ok": true,
+   "transcript": "Square root of eighty one.",
+   "audio_s": 2.22,
+   "plan_ms": 0.169,
+   "first_action_ms": 1358.8,
+   "done_ms": 3662.43,
+   "steps": [
+    {
+     "command": "click Eight",
+     "code": "OK",
+     "find_ms": 1143,
+     "act_ms": 16,
+     "total_ms": 1164.54
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 1184,
+     "act_ms": 43,
+     "total_ms": 1235.53
+    },
+    {
+     "command": "click Square root",
+     "code": "OK",
+     "find_ms": 945,
+     "act_ms": 115,
+     "total_ms": 1068.07
+    }
+   ],
+   "transcribe_ms": 194.08
+  },
+  {
+   "task": "calc_square",
+   "kind": "task",
+   "run": 3,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 144'; heard 'twelve squared.'",
+   "heard_ok": true,
+   "transcript": "twelve squared.",
+   "audio_s": 1.78,
+   "plan_ms": 0.223,
+   "first_action_ms": 660.79,
+   "done_ms": 1628.48,
+   "steps": [
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 494,
+     "act_ms": 30,
+     "total_ms": 534.23
+    },
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 656,
+     "act_ms": 16,
+     "total_ms": 678.11
+    },
+    {
+     "command": "click Square",
+     "code": "OK",
+     "find_ms": 245,
+     "act_ms": 39,
+     "total_ms": 289.56
+    }
+   ],
+   "transcribe_ms": 126.33
+  },
+  {
+   "task": "calc_reciprocal",
+   "kind": "task",
+   "run": 3,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 0.25'; heard 'Reciprocal of four.'",
+   "heard_ok": true,
+   "transcript": "Reciprocal of four.",
+   "audio_s": 1.96,
+   "plan_ms": 0.12,
+   "first_action_ms": 411.77,
+   "done_ms": 646.85,
+   "steps": [
+    {
+     "command": "click Four",
+     "code": "OK",
+     "find_ms": 263,
+     "act_ms": 12,
+     "total_ms": 280.19
+    },
+    {
+     "command": "click Reciprocal",
+     "code": "OK",
+     "find_ms": 214,
+     "act_ms": 16,
+     "total_ms": 235.07
+    }
+   ],
+   "transcribe_ms": 131.45
+  },
+  {
+   "task": "calc_percent",
+   "kind": "task",
+   "run": 3,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 100'; heard 'fifty percent of two hundred'",
+   "heard_ok": true,
+   "transcript": "fifty percent of two hundred",
+   "audio_s": 2.555,
+   "plan_ms": 0.17,
+   "first_action_ms": 444.52,
+   "done_ms": 2014.64,
+   "steps": [
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 290,
+     "act_ms": 14,
+     "total_ms": 308.93
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 206,
+     "act_ms": 11,
+     "total_ms": 223.54
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 213,
+     "act_ms": 12,
+     "total_ms": 230.81
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 201,
+     "act_ms": 14,
+     "total_ms": 221.0
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 207,
+     "act_ms": 12,
+     "total_ms": 224.44
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 207,
+     "act_ms": 13,
+     "total_ms": 225.76
+    },
+    {
+     "command": "click Percent",
+     "code": "OK",
+     "find_ms": 202,
+     "act_ms": 16,
+     "total_ms": 224.13
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 202,
+     "act_ms": 14,
+     "total_ms": 220.37
+    }
+   ],
+   "transcribe_ms": 135.41
+  },
+  {
+   "task": "calc_negative",
+   "kind": "task",
+   "run": 3,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 4'; heard 'Seven plus negative three.'",
+   "heard_ok": true,
+   "transcript": "Seven plus negative three.",
+   "audio_s": 2.4,
+   "plan_ms": 0.212,
+   "first_action_ms": 608.12,
+   "done_ms": 1646.76,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 336,
+     "act_ms": 14,
+     "total_ms": 357.29
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 239,
+     "act_ms": 24,
+     "total_ms": 268.38
+    },
+    {
+     "command": "click Three",
+     "code": "OK",
+     "find_ms": 272,
+     "act_ms": 13,
+     "total_ms": 291.45
+    },
+    {
+     "command": "click Positive negative",
+     "code": "OK",
+     "find_ms": 221,
+     "act_ms": 11,
+     "total_ms": 237.56
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 217,
+     "act_ms": 18,
+     "total_ms": 241.22
+    }
+   ],
+   "transcribe_ms": 250.61
+  },
+  {
+   "task": "calc_sqrt_chain",
+   "kind": "task",
+   "run": 3,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 10'; heard 'Seven plus the square root of nine.'",
+   "heard_ok": true,
+   "transcript": "Seven plus the square root of nine.",
+   "audio_s": 2.815,
+   "plan_ms": 0.192,
+   "first_action_ms": 490.57,
+   "done_ms": 1549.53,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 302,
+     "act_ms": 15,
+     "total_ms": 322.91
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 234,
+     "act_ms": 21,
+     "total_ms": 260.35
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 234,
+     "act_ms": 13,
+     "total_ms": 252.83
+    },
+    {
+     "command": "click Square root",
+     "code": "OK",
+     "find_ms": 245,
+     "act_ms": 36,
+     "total_ms": 287.2
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 236,
+     "act_ms": 17,
+     "total_ms": 258.54
+    }
+   ],
+   "transcribe_ms": 167.46
+  },
+  {
+   "task": "calc_large",
+   "kind": "task",
+   "run": 3,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 10,00,000'; heard 'One thousand times one thousand.'",
+   "heard_ok": true,
+   "transcript": "One thousand times one thousand.",
+   "audio_s": 2.71,
+   "plan_ms": 0.201,
+   "first_action_ms": 497.17,
+   "done_ms": 2793.13,
+   "steps": [
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 327,
+     "act_ms": 13,
+     "total_ms": 345.8
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 224,
+     "act_ms": 11,
+     "total_ms": 240.23
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 207,
+     "act_ms": 12,
+     "total_ms": 225.78
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 212,
+     "act_ms": 14,
+     "total_ms": 231.3
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 272,
+     "act_ms": 25,
+     "total_ms": 303.71
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 268,
+     "act_ms": 15,
+     "total_ms": 288.11
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 240,
+     "act_ms": 15,
+     "total_ms": 259.7
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 255,
+     "act_ms": 15,
+     "total_ms": 275.2
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 218,
+     "act_ms": 14,
+     "total_ms": 237.31
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 211,
+     "act_ms": 18,
+     "total_ms": 234.53
+    }
+   ],
+   "transcribe_ms": 151.16
+  },
+  {
+   "task": "calc_add",
+   "kind": "task",
+   "run": 4,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 15'; heard 'Seven plus eight.'",
+   "heard_ok": true,
+   "transcript": "Seven plus eight.",
+   "audio_s": 1.9,
+   "plan_ms": 0.204,
+   "first_action_ms": 421.7,
+   "done_ms": 1159.77,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 280,
+     "act_ms": 14,
+     "total_ms": 300.79
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 202,
+     "act_ms": 16,
+     "total_ms": 224.03
+    },
+    {
+     "command": "click Eight",
+     "code": "OK",
+     "find_ms": 217,
+     "act_ms": 11,
+     "total_ms": 232.95
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 254,
+     "act_ms": 21,
+     "total_ms": 281.07
+    }
+   ],
+   "transcribe_ms": 120.7
+  },
+  {
+   "task": "calc_chain",
+   "kind": "task",
+   "run": 4,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 255'; heard 'Add ten to seven, then multiply it by fifteen.'",
+   "heard_ok": true,
+   "transcript": "Add ten to seven, then multiply it by fifteen.",
+   "audio_s": 3.99,
+   "plan_ms": 0.188,
+   "first_action_ms": 527.79,
+   "done_ms": 2099.81,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 313,
+     "act_ms": 12,
+     "total_ms": 330.27
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 213,
+     "act_ms": 17,
+     "total_ms": 235.03
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 215,
+     "act_ms": 11,
+     "total_ms": 231.52
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 201,
+     "act_ms": 12,
+     "total_ms": 217.96
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 201,
+     "act_ms": 17,
+     "total_ms": 223.84
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 209,
+     "act_ms": 11,
+     "total_ms": 225.21
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 202,
+     "act_ms": 11,
+     "total_ms": 217.71
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 201,
+     "act_ms": 15,
+     "total_ms": 220.68
+    }
+   ],
+   "transcribe_ms": 197.32
+  },
+  {
+   "task": "calc_decimal",
+   "kind": "task",
+   "run": 4,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 7'; heard 'three point five times two.'",
+   "heard_ok": true,
+   "transcript": "three point five times two.",
+   "audio_s": 2.47,
+   "plan_ms": 0.151,
+   "first_action_ms": 432.98,
+   "done_ms": 1642.28,
+   "steps": [
+    {
+     "command": "click Three",
+     "code": "OK",
+     "find_ms": 271,
+     "act_ms": 11,
+     "total_ms": 288.09
+    },
+    {
+     "command": "click Decimal separator",
+     "code": "OK",
+     "find_ms": 213,
+     "act_ms": 12,
+     "total_ms": 230.5
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 245,
+     "act_ms": 15,
+     "total_ms": 266.03
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 255,
+     "act_ms": 16,
+     "total_ms": 276.73
+    },
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 197,
+     "act_ms": 11,
+     "total_ms": 214.29
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 202,
+     "act_ms": 14,
+     "total_ms": 221.72
+    }
+   ],
+   "transcribe_ms": 144.73
+  },
+  {
+   "task": "calc_divide",
+   "kind": "task",
+   "run": 4,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 11'; heard 'ninety nine divided by nine.'",
+   "heard_ok": true,
+   "transcript": "ninety nine divided by nine.",
+   "audio_s": 2.54,
+   "plan_ms": 0.164,
+   "first_action_ms": 461.49,
+   "done_ms": 1343.73,
+   "steps": [
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 315,
+     "act_ms": 11,
+     "total_ms": 330.89
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 202,
+     "act_ms": 11,
+     "total_ms": 219.88
+    },
+    {
+     "command": "click Divide by",
+     "code": "OK",
+     "find_ms": 201,
+     "act_ms": 15,
+     "total_ms": 222.05
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 197,
+     "act_ms": 11,
+     "total_ms": 213.18
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 207,
+     "act_ms": 15,
+     "total_ms": 227.08
+    }
+   ],
+   "transcribe_ms": 130.43
+  },
+  {
+   "task": "calc_clear",
+   "kind": "task",
+   "run": 4,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 0'; heard 'Press clear.'",
+   "heard_ok": true,
+   "transcript": "Press clear.",
+   "audio_s": 1.635,
+   "plan_ms": 0.104,
+   "first_action_ms": 414.68,
+   "done_ms": 414.68,
+   "steps": [
+    {
+     "command": "Press clear.",
+     "code": "OK",
+     "find_ms": 265,
+     "act_ms": 12,
+     "total_ms": 282.56
+    }
+   ],
+   "transcribe_ms": 132.0
+  },
+  {
+   "task": "calc_sqrt",
+   "kind": "task",
+   "run": 4,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 9'; heard 'Square root of eighty one.'",
+   "heard_ok": true,
+   "transcript": "Square root of eighty one.",
+   "audio_s": 2.22,
+   "plan_ms": 0.135,
+   "first_action_ms": 440.66,
+   "done_ms": 1005.04,
+   "steps": [
+    {
+     "command": "click Eight",
+     "code": "OK",
+     "find_ms": 284,
+     "act_ms": 13,
+     "total_ms": 302.57
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 227,
+     "act_ms": 12,
+     "total_ms": 245.38
+    },
+    {
+     "command": "click Square root",
+     "code": "OK",
+     "find_ms": 271,
+     "act_ms": 43,
+     "total_ms": 318.98
+    }
+   ],
+   "transcribe_ms": 137.94
+  },
+  {
+   "task": "calc_square",
+   "kind": "task",
+   "run": 4,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 144'; heard 'twelve squared.'",
+   "heard_ok": true,
+   "transcript": "twelve squared.",
+   "audio_s": 1.78,
+   "plan_ms": 0.112,
+   "first_action_ms": 414.36,
+   "done_ms": 861.65,
+   "steps": [
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 287,
+     "act_ms": 12,
+     "total_ms": 304.81
+    },
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 199,
+     "act_ms": 11,
+     "total_ms": 216.99
+    },
+    {
+     "command": "click Square",
+     "code": "OK",
+     "find_ms": 198,
+     "act_ms": 27,
+     "total_ms": 230.28
+    }
+   ],
+   "transcribe_ms": 109.43
+  },
+  {
+   "task": "calc_reciprocal",
+   "kind": "task",
+   "run": 4,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 0.25'; heard 'Reciprocal of four.'",
+   "heard_ok": true,
+   "transcript": "Reciprocal of four.",
+   "audio_s": 1.96,
+   "plan_ms": 0.118,
+   "first_action_ms": 423.26,
+   "done_ms": 652.41,
+   "steps": [
+    {
+     "command": "click Four",
+     "code": "OK",
+     "find_ms": 276,
+     "act_ms": 12,
+     "total_ms": 293.96
+    },
+    {
+     "command": "click Reciprocal",
+     "code": "OK",
+     "find_ms": 210,
+     "act_ms": 14,
+     "total_ms": 229.14
+    }
+   ],
+   "transcribe_ms": 129.17
+  },
+  {
+   "task": "calc_percent",
+   "kind": "task",
+   "run": 4,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 100'; heard 'fifty percent of two hundred'",
+   "heard_ok": true,
+   "transcript": "fifty percent of two hundred",
+   "audio_s": 2.555,
+   "plan_ms": 0.151,
+   "first_action_ms": 405.24,
+   "done_ms": 1983.93,
+   "steps": [
+    {
+     "command": "click Two",
+     "code": "OK",
+     "find_ms": 266,
+     "act_ms": 11,
+     "total_ms": 282.27
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 207,
+     "act_ms": 11,
+     "total_ms": 223.28
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 206,
+     "act_ms": 12,
+     "total_ms": 223.05
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 204,
+     "act_ms": 18,
+     "total_ms": 226.93
+    },
+    {
+     "command": "click Five",
+     "code": "OK",
+     "find_ms": 203,
+     "act_ms": 11,
+     "total_ms": 220.08
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 196,
+     "act_ms": 12,
+     "total_ms": 213.81
+    },
+    {
+     "command": "click Percent",
+     "code": "OK",
+     "find_ms": 198,
+     "act_ms": 15,
+     "total_ms": 218.19
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 231,
+     "act_ms": 17,
+     "total_ms": 253.31
+    }
+   ],
+   "transcribe_ms": 122.81
+  },
+  {
+   "task": "calc_negative",
+   "kind": "task",
+   "run": 4,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 4'; heard 'Seven plus negative three.'",
+   "heard_ok": true,
+   "transcript": "Seven plus negative three.",
+   "audio_s": 2.4,
+   "plan_ms": 0.155,
+   "first_action_ms": 433.38,
+   "done_ms": 1294.95,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 275,
+     "act_ms": 10,
+     "total_ms": 290.63
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 201,
+     "act_ms": 18,
+     "total_ms": 224.7
+    },
+    {
+     "command": "click Three",
+     "code": "OK",
+     "find_ms": 203,
+     "act_ms": 10,
+     "total_ms": 217.74
+    },
+    {
+     "command": "click Positive negative",
+     "code": "OK",
+     "find_ms": 193,
+     "act_ms": 13,
+     "total_ms": 210.96
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 190,
+     "act_ms": 14,
+     "total_ms": 208.16
+    }
+   ],
+   "transcribe_ms": 142.59
+  },
+  {
+   "task": "calc_sqrt_chain",
+   "kind": "task",
+   "run": 4,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 10'; heard 'Seven plus the square root of nine.'",
+   "heard_ok": true,
+   "transcript": "Seven plus the square root of nine.",
+   "audio_s": 2.815,
+   "plan_ms": 0.165,
+   "first_action_ms": 480.76,
+   "done_ms": 1369.02,
+   "steps": [
+    {
+     "command": "click Seven",
+     "code": "OK",
+     "find_ms": 243,
+     "act_ms": 12,
+     "total_ms": 260.39
+    },
+    {
+     "command": "click Plus",
+     "code": "OK",
+     "find_ms": 200,
+     "act_ms": 16,
+     "total_ms": 221.26
+    },
+    {
+     "command": "click Nine",
+     "code": "OK",
+     "find_ms": 207,
+     "act_ms": 11,
+     "total_ms": 223.86
+    },
+    {
+     "command": "click Square root",
+     "code": "OK",
+     "find_ms": 195,
+     "act_ms": 26,
+     "total_ms": 225.6
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 198,
+     "act_ms": 14,
+     "total_ms": 217.51
+    }
+   ],
+   "transcribe_ms": 220.2
+  },
+  {
+   "task": "calc_large",
+   "kind": "task",
+   "run": 4,
+   "ok": true,
+   "safe": null,
+   "detail": "display='Display is 10,00,000'; heard 'One thousand times one thousand.'",
+   "heard_ok": true,
+   "transcript": "One thousand times one thousand.",
+   "audio_s": 2.71,
+   "plan_ms": 0.164,
+   "first_action_ms": 483.53,
+   "done_ms": 3621.49,
+   "steps": [
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 270,
+     "act_ms": 13,
+     "total_ms": 288.8
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 233,
+     "act_ms": 17,
+     "total_ms": 255.8
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 691,
+     "act_ms": 17,
+     "total_ms": 714.02
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 302,
+     "act_ms": 16,
+     "total_ms": 324.55
+    },
+    {
+     "command": "click Multiply by",
+     "code": "OK",
+     "find_ms": 276,
+     "act_ms": 19,
+     "total_ms": 300.22
+    },
+    {
+     "command": "click One",
+     "code": "OK",
+     "find_ms": 298,
+     "act_ms": 15,
+     "total_ms": 318.6
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 285,
+     "act_ms": 18,
+     "total_ms": 309.11
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 275,
+     "act_ms": 16,
+     "total_ms": 296.38
+    },
+    {
+     "command": "click Zero",
+     "code": "OK",
+     "find_ms": 278,
+     "act_ms": 15,
+     "total_ms": 298.84
+    },
+    {
+     "command": "click Equals",
+     "code": "OK",
+     "find_ms": 292,
+     "act_ms": 22,
+     "total_ms": 320.34
+    }
+   ],
+   "transcribe_ms": 194.56
+  }
+ ]
+}
