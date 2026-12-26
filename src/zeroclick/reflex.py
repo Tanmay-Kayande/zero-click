@@ -12,31 +12,61 @@ from typing import Any, Literal
 from rapidfuzz import fuzz
 from rapidfuzz.utils import default_process
 
-Verb = Literal["auto", "toggle", "select", "expand", "collapse", "type", "set_value", "focus"]
+Verb = Literal["auto", "toggle", "turn_on", "turn_off", "select", "expand", "collapse", "type", "set_value", "focus"]
 DEICTIC = frozenset({"this", "that", "it", "here", "this one", "that one", "this thing", "that thing"})
 MIN_SCORE = 75.0
 AMBIGUITY_MARGIN = 3.0
 EXACT_BONUS = 5.0
+WORD_MATCH = 88.0  # allows "setting" for "settings", but not "select" for "deselect"
+UNEXPLAINED_CAP = MIN_SCORE - AMBIGUITY_MARGIN - 1  # still offered as a candidate, never acted on
 
 _POLITE = re.compile(r"^(?:(?:please|can you|could you|now)\b\s*)+|\s+please$", re.IGNORECASE)
 _ARTICLE = re.compile(r"^(?:the|a|an|on|on the)\s+", re.IGNORECASE)
 _RULES: list[tuple[re.Pattern[str], Verb]] = [
     (re.compile(r"^(?:type|enter|write)\s+(?P<text>.+?)\s+(?:in|into)\s+(?P<target>.+)$", re.I), "type"),
     (re.compile(r"^set\s+(?P<target>.+?)\s+to\s+(?P<text>.+)$", re.I), "set_value"),
-    (
-        re.compile(r"^(?:toggle|check|uncheck|tick|untick|turn\s+on|turn\s+off|switch)\s+(?P<target>.+)$", re.I),
-        "toggle",
-    ),
+    (re.compile(r"^(?:check|tick|(?:turn|switch)\s+on)\s+(?P<target>.+)$", re.I), "turn_on"),
+    (re.compile(r"^(?:uncheck|untick|(?:turn|switch)\s+off)\s+(?P<target>.+)$", re.I), "turn_off"),
+    (re.compile(r"^(?:turn|switch)\s+(?P<target>.+)\s+on$", re.I), "turn_on"),
+    (re.compile(r"^(?:turn|switch)\s+(?P<target>.+)\s+off$", re.I), "turn_off"),
+    (re.compile(r"^(?:toggle|switch)\s+(?P<target>.+)$", re.I), "toggle"),
     (re.compile(r"^(?:select|choose|pick)\s+(?P<target>.+)$", re.I), "select"),
     (re.compile(r"^expand\s+(?P<target>.+)$", re.I), "expand"),
     (re.compile(r"^collapse\s+(?P<target>.+)$", re.I), "collapse"),
     (re.compile(r"^(?:focus|go\s+to)\s+(?P<target>.+)$", re.I), "focus"),
     (re.compile(r"^(?:click|press|tap|hit|open|invoke|push)\s+(?P<target>.+)$", re.I), "auto"),
 ]
+# "don't click X". The verb is required, so a button named "Don't save" can still be pressed by its name.
+_NEGATED = re.compile(
+    r"^(?:don['\u2019]?t|do\s+not|never|not)\s+(?:ever\s+)?"
+    r"(?:type|enter|write|set|toggle|check|uncheck|tick|untick|turn|switch|select|choose|pick|expand|collapse|"
+    r"focus|go\s+to|click|press|tap|hit|open|invoke|push)\b",
+    re.IGNORECASE,
+)
+# Words that describe a control rather than name it, and the control types they describe (None: any type).
+# They count only for those types: "Copy link" must not press a Copy button.
+_TYPE_WORDS: dict[str, frozenset[str] | None] = {
+    "button": None,
+    "icon": None,
+    "link": frozenset({"Hyperlink"}),
+    "tab": frozenset({"TabItem"}),
+    "menu": frozenset({"MenuItem", "Menu"}),
+    "item": frozenset({"MenuItem", "ListItem", "TreeItem", "DataItem"}),
+    "option": frozenset({"RadioButton", "ListItem", "MenuItem"}),
+    "checkbox": frozenset({"CheckBox"}),
+    "check": frozenset({"CheckBox"}),
+    "box": frozenset({"CheckBox", "Edit", "ComboBox", "Document"}),
+    "text": frozenset({"Edit", "Document"}),
+    "field": frozenset({"Edit", "ComboBox", "Document"}),
+    "dropdown": frozenset({"ComboBox"}),
+    "list": frozenset({"ComboBox", "List"}),
+}
 # Which UIA capabilities make an element a valid target for each verb.
 _NEEDS: dict[Verb, frozenset[str]] = {
     "auto": frozenset({"invoke", "toggle", "select", "expand"}),
     "toggle": frozenset({"toggle"}),
+    "turn_on": frozenset({"toggle"}),
+    "turn_off": frozenset({"toggle"}),
     "select": frozenset({"select"}),
     "expand": frozenset({"expand"}),
     "collapse": frozenset({"expand"}),
@@ -45,6 +75,10 @@ _NEEDS: dict[Verb, frozenset[str]] = {
     "focus": frozenset(),
 }
 _TEXT_TYPES = frozenset({"Edit", "Document", "ComboBox"})
+
+
+class NegatedCommand(ValueError):
+    """The user said not to do something."""
 
 
 @dataclass(frozen=True)
@@ -86,6 +120,8 @@ def parse(command: str) -> Command:
     text = _POLITE.sub("", command.strip()).strip()
     if not text:
         raise ValueError("empty command")
+    if _NEGATED.match(text):
+        raise NegatedCommand("the command says not to do this, so nothing was done")
     for pattern, verb in _RULES:
         m = pattern.match(text)
         if m:
@@ -100,17 +136,56 @@ def split_identifier(aid: str) -> str:
     return spaced.strip()
 
 
-def _score(target: str, element: dict[str, Any]) -> float:
-    best = 0.0
-    name = element.get("name") or ""
-    if name:
-        best = fuzz.token_set_ratio(target, name, processor=default_process)
-        if default_process(target) == default_process(name):
-            best += EXACT_BONUS
+def _joined(words: list[str]) -> set[str]:
+    """Each word, plus each run of 2-3 neighbours written as one ('wi', 'fi' -> also 'wifi')."""
+    return {"".join(words[i : i + n]) for n in (1, 2, 3) for i in range(len(words) - n + 1)}
+
+
+def _same_word(a: str, b: str) -> bool:
+    if any(ch.isdigit() for ch in a + b):
+        return a == b  # 100 is not nearly 1000
+    return fuzz.ratio(a, b) >= WORD_MATCH
+
+
+def _explained(target: str, label: str, types: set[str]) -> bool:
+    """Whether every word of the target is in the label, or describes the type of control.
+
+    token_set_ratio gives 100 when either side contains the other, so "Save as" and "Copy the whole
+    disk" would otherwise be perfect matches for Save and Copy.
+    """
+    words = target.split()
+    known = _joined(label.split())
+    split_in_label = [
+        {i, i + 1} for i in range(len(words) - 1) if words[i] + words[i + 1] in known
+    ]  # "back space" -> Backspace
+    covered = set().union(*split_in_label)
+    for i, word in enumerate(words):
+        if i in covered or any(_same_word(word, k) for k in known):
+            continue
+        if word not in _TYPE_WORDS:
+            return False
+        allowed = _TYPE_WORDS[word]
+        if allowed is not None and not allowed & types:
+            return False
+    return True
+
+
+def _label_score(target: str, label: str, types: set[str]) -> float:
+    target, label = default_process(target), default_process(label)
+    if not target or not label:
+        return 0.0
+    if target.replace(" ", "") == label.replace(" ", ""):  # also "wifi" for "Wi-Fi"
+        return 100.0 + EXACT_BONUS
+    score = float(fuzz.token_set_ratio(target, label))
+    return score if _explained(target, label, types) else min(score, UNEXPLAINED_CAP)
+
+
+def _score(target: str, element: dict[str, Any], types: set[str]) -> float:
+    best = _label_score(target, element.get("name") or "", types)
     aid = element.get("aid")
     if aid:
-        best = max(best, 0.9 * fuzz.token_set_ratio(target, split_identifier(aid), processor=default_process))
-    return float(best)
+        best = max(best, 0.9 * min(100.0, _label_score(target, split_identifier(aid), types)))
+    return best
 
 
 def _accepts(verb: Verb, element: dict[str, Any]) -> bool:
@@ -139,11 +214,11 @@ def resolve(command: Command, elements: list[dict[str, Any]]) -> Resolution:
     by_id = {e["id"]: e for e in elements}
     best_by_target: dict[str, Candidate] = {}
     for element in elements:
-        score = _score(command.target, element)
-        if score <= 0:
-            continue
         target = actionable(command.verb, element, by_id)
         if target is None:
+            continue
+        score = _score(command.target, element, {str(element.get("type")), str(target.get("type"))})
+        if score <= 0:
             continue
         previous = best_by_target.get(target["id"])
         if previous is None or score > previous.score:

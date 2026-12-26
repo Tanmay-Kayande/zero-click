@@ -6,11 +6,26 @@ import json
 from dataclasses import dataclass
 from typing import Any, Literal
 
-Action = Literal["auto", "invoke", "toggle", "select", "expand", "collapse", "set_value", "type", "focus", "click"]
+Action = Literal[
+    "auto",
+    "invoke",
+    "toggle",
+    "turn_on",
+    "turn_off",
+    "select",
+    "expand",
+    "collapse",
+    "set_value",
+    "type",
+    "focus",
+    "click",
+]
 ACTIONS: tuple[str, ...] = (
     "auto",
     "invoke",
     "toggle",
+    "turn_on",
+    "turn_off",
     "select",
     "expand",
     "collapse",

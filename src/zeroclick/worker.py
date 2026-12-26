@@ -24,6 +24,7 @@ import uiautomation as auto  # noqa: E402  (must load after DPI awareness is set
 
 MAX_SNAPSHOTS = 5
 VALUE_PREVIEW = 80
+TOGGLE_WAIT_S = 0.5  # how long a control may take to report its new state
 _AVAILABILITY = {
     "invoke": "IsInvokePatternAvailableProperty",
     "toggle": "IsTogglePatternAvailableProperty",
@@ -39,6 +40,27 @@ def is_icon_glyph(name: str) -> bool:
     return bool(stripped) and all(0xE000 <= ord(ch) <= 0xF8FF for ch in stripped)
 
 
+TOGGLED: dict[Any, bool | str] = {0: False, 1: True, 2: "mixed"}  # UIA ToggleState
+
+
+def set_toggle(pattern: Any, on: bool) -> str | None:
+    """Put a toggle in the wanted state. Returns the action that undoes it, or None if there is none."""
+    want, before = int(on), pattern.ToggleState
+    for _ in range(2):  # a three-state box can need two presses
+        current = pattern.ToggleState
+        if current == want:
+            break
+        pattern.Toggle(waitTime=0)
+        deadline = time.monotonic() + TOGGLE_WAIT_S
+        while pattern.ToggleState == current:
+            if time.monotonic() >= deadline:  # pressing again could reverse a change that is only slow
+                raise WorkerError("STATE_UNCHANGED", "pressed it once, but it still reports the old state")
+            time.sleep(0.02)
+    if pattern.ToggleState != want:
+        raise WorkerError("STATE_UNCHANGED", f"could not turn it {'on' if on else 'off'}")
+    return {0: "turn_off", 1: "turn_on"}.get(before) if before != want else None
+
+
 _P = auto.PropertyId
 _CACHED_PROPS = {
     "name": _P.NameProperty,
@@ -51,6 +73,7 @@ _CACHED_PROPS = {
     "access": _P.AccessKeyProperty,
     "password": _P.IsPasswordProperty,
     "value": _P.ValueValueProperty,
+    "toggle_state": _P.ToggleToggleStateProperty,
     **{action: getattr(_P, prop) for action, prop in _AVAILABILITY.items()},
 }
 _TREE_SCOPE_SUBTREE = 7
@@ -215,6 +238,8 @@ def _cached_info(element: Any) -> dict[str, Any] | None:
         info["accel"] = accel
     if get("enabled") is False:
         info["enabled"] = False
+    if "toggle" in actions and get("toggle_state") in TOGGLED:
+        info["toggled"] = TOGGLED[get("toggle_state")]
     if get("password"):
         info["password"] = True  # never return its value
     elif "set_value" in actions:
@@ -298,6 +323,9 @@ class Worker:
             info["accel"] = accel
         if not control.IsEnabled:
             info["enabled"] = False
+        state = self._prop(control, "ToggleToggleStateProperty") if "toggle" in actions else None
+        if state in TOGGLED:
+            info["toggled"] = TOGGLED[state]
         if is_password:
             info["password"] = True  # never return its value
         elif "set_value" in actions:
@@ -428,6 +456,7 @@ class Worker:
         control = self._lookup(element_id)
         available = self._actions(control)
         undo: dict[str, Any] | None = None
+        changed: bool | None = None
 
         if action == "auto":
             action = next((a for a in ("invoke", "toggle", "select", "expand") if a in available), "click")
@@ -439,6 +468,12 @@ class Worker:
             self._need(available, "toggle", element_id)
             control.GetTogglePattern().Toggle(waitTime=0)
             undo = {"action": "toggle", "element_id": element_id}
+        elif action in ("turn_on", "turn_off"):
+            self._need(available, "toggle", element_id)
+            pattern = control.GetTogglePattern()
+            changed = pattern.ToggleState != int(action == "turn_on")
+            inverse = set_toggle(pattern, action == "turn_on")
+            undo = {"action": inverse, "element_id": element_id} if inverse else None
         elif action == "select":
             self._need(available, "select", element_id)
             control.GetSelectionItemPattern().Select(waitTime=0)
@@ -476,6 +511,8 @@ class Worker:
 
         rung = "pixel" if action in ("click", "type") else "uia"
         result: dict[str, Any] = {"action": action, "rung": rung, "element_id": element_id}
+        if changed is not None:
+            result["changed"] = changed  # False: it was already in that state
         if undo:
             result["undo"] = undo
         try:

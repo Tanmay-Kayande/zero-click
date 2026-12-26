@@ -87,7 +87,7 @@ def test_icon_glyph_filter() -> None:
         ("Seven", "auto", "Seven", None),
         ("type hello world into the search box", "type", "search box", "hello world"),
         ("set Font size to 14", "set_value", "Font size", "14"),
-        ("turn on Bluetooth", "toggle", "Bluetooth", None),
+        ("turn on Bluetooth", "turn_on", "Bluetooth", None),
         ("select Dark", "select", "Dark", None),
         ("click this", "auto", "this", None),
     ],

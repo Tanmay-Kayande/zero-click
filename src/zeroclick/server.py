@@ -78,8 +78,9 @@ def create_server(agent: Agent, guard: Guard | None = None) -> MCPServer[Any]:
     ) -> dict[str, Any]:
         """Act on an element id from snapshot.
 
-        action: auto (best UIA pattern, else a verified pixel click), invoke, toggle, select, expand,
-        collapse, set_value (needs text, replaces the value), type (needs text, types at focus), focus, click.
+        action: auto (best UIA pattern, else a verified pixel click), invoke, toggle, turn_on, turn_off,
+        select, expand, collapse, set_value (needs text, replaces the value), type (needs text, types at focus),
+        focus, click. turn_on and turn_off do nothing if the control is already in that state (changed=false).
         """
         return await agent.act(element_id, action, text, confirm)
 

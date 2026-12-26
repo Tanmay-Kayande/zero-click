@@ -177,6 +177,8 @@ class VoiceSession:
         elif code == "NO_MATCH":
             target = (result.get("parsed") or {}).get("target", "that")
             self.gate.say(f"I couldn't find {target}.", "error")
+        elif code == "NEGATED":
+            self.gate.say("Okay, I didn't.", "result")
         elif code == "STOPPED":
             self.gate.say("I'm stopped. Say resume to continue.", "error")
         elif code == "PAUSED":

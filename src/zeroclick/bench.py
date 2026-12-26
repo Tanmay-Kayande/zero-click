@@ -254,7 +254,8 @@ class SimDesktop:
     def _act(self, args: dict[str, Any]) -> dict[str, Any]:
         window, index, e = self._locate(args["element_id"])
         action, text = args["action"], args.get("text")
-        if action not in e.actions and action not in ("click", "focus"):
+        needs = "toggle" if action in ("turn_on", "turn_off") else action
+        if needs not in e.actions and action not in ("click", "focus"):
             raise WorkerError("NOT_SUPPORTED", f"{e.name} does not support {action}")
         self.acts.append((window, e.name, action))
         result: dict[str, Any] = {"action": action, "rung": "uia", "element_id": args["element_id"]}
@@ -263,6 +264,12 @@ class SimDesktop:
         elif action == "toggle":
             e.toggled = not e.toggled
             result["undo"] = {"action": "toggle", "element_id": args["element_id"]}
+        elif action in ("turn_on", "turn_off"):
+            want = action == "turn_on"
+            result["changed"] = e.toggled != want
+            if e.toggled != want:
+                result["undo"] = {"action": "turn_off" if want else "turn_on", "element_id": args["element_id"]}
+            e.toggled = want
         elif action == "set_value":
             if text is None:
                 raise WorkerError("BAD_ARGS", "set_value needs text")

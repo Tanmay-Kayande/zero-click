@@ -179,6 +179,8 @@ class Agent:
         started = time.perf_counter()
         try:
             cmd = reflex.parse(command)
+        except reflex.NegatedCommand as exc:
+            return error("NEGATED", str(exc))
         except ValueError as exc:
             return error("BAD_ARGS", str(exc))
         try:

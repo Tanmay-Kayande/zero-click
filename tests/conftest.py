@@ -68,6 +68,12 @@ class FakeUia:
             result: dict[str, Any] = {"action": args["action"], "rung": "uia", "element_id": target["id"]}
             if args["action"] == "toggle":
                 result["undo"] = {"action": "toggle", "element_id": target["id"]}
+            if args["action"] in ("turn_on", "turn_off"):
+                want = args["action"] == "turn_on"
+                result["changed"] = target.get("toggled", False) != want
+                if result["changed"]:
+                    result["undo"] = {"action": "turn_off" if want else "turn_on", "element_id": target["id"]}
+                target["toggled"] = want
             if args["action"] == "set_value":
                 if not target.get("password"):
                     result["undo"] = {
