@@ -136,9 +136,9 @@ def test_resolve_ambiguous_duplicates() -> None:
     assert res.status == "ambiguous" and len(res.alternatives) == 2
 
 
-def test_resolve_skips_disabled() -> None:
+def test_resolve_does_not_match_disabled() -> None:
     elements = [el(0, "Save", actions=["invoke"], enabled=False)]
-    assert reflex.resolve(reflex.parse("click save"), elements).status == "no_match"
+    assert reflex.resolve(reflex.parse("click save"), elements).status == "disabled"
 
 
 def test_resolve_no_match_low_score() -> None:

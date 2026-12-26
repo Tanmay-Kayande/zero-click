@@ -13,6 +13,7 @@ control layer exposed as a local MCP server (day 1), plus local push-to-talk voi
   "set Font size to 14". A grammar plus fuzzy matching on names and AutomationIds, with no model.
   Ambiguous or weak matches return candidates instead of acting. Every word must be in the control's label or
   describe its type ("Save button"), so "Save as" never presses Save. "Don't click X" is refused (`NEGATED`).
+  A greyed-out control returns `DISABLED`, and no weaker match is pressed in its place.
   "Turn on/off" and "check/uncheck" read the state first and do nothing if it is already right; "toggle" flips it.
 - **"This"**: `do("click this")` acts on the smallest suitable element under the user's mouse;
   `element_at_cursor` reads it.
@@ -34,8 +35,9 @@ control layer exposed as a local MCP server (day 1), plus local push-to-talk voi
 
 ```powershell
 uv sync
-uv run pytest            # 261 unit/agent tests, no desktop needed
+uv run pytest            # 273 unit/agent tests, no desktop needed
 uv run python scripts/smoke.py   # live run: Calculator, a new Notepad tab, Explorer, VS Code
+                         # Explorer and VS Code must be open and not minimized
 ```
 
 From Claude Code, open this folder. `.mcp.json` registers the `zeroclick` server, and Claude Code asks you

@@ -2,7 +2,8 @@
 
 Usage: uv run python scripts/smoke.py
 Needs Calculator and Notepad installed. It types only into a NEW, empty Notepad tab and
-refuses to write if that tab is not empty; Explorer and VS Code are snapshotted read-only.
+refuses to write if that tab is not empty; Explorer and VS Code are snapshotted read-only, so they must be
+open and not minimized. Exits with 1 if any check fails.
 """
 
 from __future__ import annotations
@@ -15,6 +16,8 @@ from typing import Any
 
 from mcp.client.client import Client
 from mcp.client.stdio import StdioServerParameters
+
+MIN_ACTIONABLE = 10  # fewer means only the title bar was readable
 
 results: list[tuple[str, bool, str]] = []
 
@@ -81,12 +84,23 @@ async def notepad(client: Client) -> None:
     record("notepad undo", bool(u.get("ok")) and after_undo == "", f"after undo={after_undo!r}")
 
 
+def snapshot_problem(snap: dict[str, Any]) -> str | None:
+    """Why a snapshot does not show the window's real content, or None if it does."""
+    if not snap.get("ok"):
+        return str(snap.get("error"))
+    if snap.get("minimized") or snap.get("sparse"):
+        return str(snap.get("minimized") or snap.get("sparse"))
+    actionable = sum(1 for e in snap["elements"] if e["actions"])
+    return f"only {actionable} actionable elements" if actionable < MIN_ACTIONABLE else None
+
+
 async def read_only(client: Client, title: str) -> None:
     started = time.perf_counter()
     snap = await call(client, "snapshot", {"window": title, "max_elements": 150})
     ms = round((time.perf_counter() - started) * 1000)
-    if not snap.get("ok"):
-        record(f"snapshot {title}", False, f"{snap.get('error')} after {ms} ms")
+    problem = snapshot_problem(snap)
+    if problem:
+        record(f"snapshot {title}", False, f"{problem} ({ms} ms)")
         return
     elements = snap["elements"]
     actionable = sum(1 for e in elements if e["actions"])
@@ -113,6 +127,8 @@ async def main() -> None:
         await read_only(client, "Visual Studio Code")
     passed = sum(ok for _, ok, _ in results)
     print(f"\n{passed}/{len(results)} checks passed")
+    if passed < len(results):
+        sys.exit(1)
 
 
 if __name__ == "__main__":

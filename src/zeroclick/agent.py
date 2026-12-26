@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import time
-from typing import Any, Protocol
+from typing import Any, Literal, Protocol
 
 from zeroclick import reflex
 from zeroclick.guard import GuardState
@@ -194,6 +194,10 @@ class Agent:
             return error(exc.code, exc.message)
         find_ms = round((time.perf_counter() - started) * 1000)
         parsed = {"verb": cmd.verb, "target": cmd.target, "text": cmd.text}
+        if resolution.status == "disabled" and resolution.best is not None:
+            element = _brief(resolution.best.element)
+            label = element.get("name") or element.get("aid") or "that control"
+            return error("DISABLED", f"{label!r} is disabled right now", parsed=parsed, element=element)
         if resolution.status != "match" or resolution.best is None:
             options = [{**_brief(c.element), "score": round(c.score)} for c in resolution.alternatives]
             code = "AMBIGUOUS" if resolution.status == "ambiguous" else "NO_MATCH"
@@ -246,7 +250,8 @@ class Agent:
             return int((right - left) * (bottom - top))
 
         best = min(usable, key=area)
-        return reflex.Resolution("match", cmd, reflex.Candidate(best, 100.0))
+        status: Literal["match", "disabled"] = "match" if best.get("enabled", True) else "disabled"
+        return reflex.Resolution(status, cmd, reflex.Candidate(best, 100.0))
 
     async def undo(self) -> dict[str, Any]:
         inverse = self.journal.pop_undo()

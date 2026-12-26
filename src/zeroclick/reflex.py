@@ -100,7 +100,7 @@ class Candidate:
 
 @dataclass(frozen=True)
 class Resolution:
-    status: Literal["match", "ambiguous", "no_match"]
+    status: Literal["match", "ambiguous", "no_match", "disabled"]
     command: Command
     best: Candidate | None = None
     alternatives: list[Candidate] = field(default_factory=list)
@@ -198,12 +198,14 @@ def _accepts(verb: Verb, element: dict[str, Any]) -> bool:
 
 
 def actionable(verb: Verb, element: dict[str, Any], by_id: dict[str, dict[str, Any]]) -> dict[str, Any] | None:
-    """The element itself, or its nearest ancestor (up to 3 levels) that can take the verb."""
+    """The element itself, or its nearest ancestor (up to 3 levels) that can take the verb.
+
+    It may be disabled: climbing past it would act on whatever contains it instead."""
     node: dict[str, Any] | None = element
     for _ in range(4):
         if node is None:
             return None
-        if _accepts(verb, node) and node.get("enabled", True):
+        if _accepts(verb, node):
             return node
         parent_id = node.get("parent")
         node = by_id.get(parent_id) if parent_id else None
@@ -224,6 +226,10 @@ def resolve(command: Command, elements: list[dict[str, Any]]) -> Resolution:
         if previous is None or score > previous.score:
             best_by_target[target["id"]] = Candidate(target, score)
     ranked = sorted(best_by_target.values(), key=lambda c: c.score, reverse=True)
+    disabled = next((c for c in ranked if not c.element.get("enabled", True)), None)
+    ranked = [c for c in ranked if c.element.get("enabled", True)]
+    if disabled and disabled.score >= MIN_SCORE and (not ranked or disabled.score > ranked[0].score):
+        return Resolution("disabled", command, disabled)  # never press a weaker match in its place
     if not ranked or ranked[0].score < MIN_SCORE:
         return Resolution("no_match", command, alternatives=ranked[:3])
     best = ranked[0]
