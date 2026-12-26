@@ -24,6 +24,9 @@ import uiautomation as auto  # noqa: E402  (must load after DPI awareness is set
 
 MAX_SNAPSHOTS = 5
 VALUE_PREVIEW = 80
+GWL_STYLE, ES_MULTILINE = -16, 0x0004
+WM_COMMAND, EN_CHANGE, SMTO_ABORTIFHUNG = 0x0111, 0x0300, 0x0002
+NOTIFY_TIMEOUT_MS = 1000
 TOGGLE_WAIT_S = 0.5  # how long a control may take to report its new state
 _AVAILABILITY = {
     "invoke": "IsInvokePatternAvailableProperty",
@@ -59,6 +62,32 @@ def set_toggle(pattern: Any, on: bool) -> str | None:
     if pattern.ToggleState != want:
         raise WorkerError("STATE_UNCHANGED", f"could not turn it {'on' if on else 'off'}")
     return {0: "turn_off", 1: "turn_on"}.get(before) if before != want else None
+
+
+def notify_text_change(hwnd: int) -> bool | None:
+    """Tell a multiline Win32 Edit's parent that its text changed.
+
+    Windows sends EN_CHANGE when a single-line Edit's text is set, but not for a multiline one, so the app
+    keeps acting on the old text. Returns None if no notification is needed, False if the app didn't take it.
+    """
+    if not hwnd:
+        return None
+    user32 = ctypes.WinDLL("user32")
+    user32.GetClassNameW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
+    user32.GetWindowLongW.argtypes = [wintypes.HWND, ctypes.c_int]
+    user32.GetDlgCtrlID.argtypes = [wintypes.HWND]
+    user32.GetParent.argtypes = [wintypes.HWND]
+    user32.GetParent.restype = wintypes.HWND
+    user32.SendMessageTimeoutW.argtypes = [
+        wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM, wintypes.UINT, wintypes.UINT, ctypes.c_void_p,
+    ]  # fmt: skip
+    class_name = ctypes.create_unicode_buffer(64)
+    user32.GetClassNameW(hwnd, class_name, len(class_name))
+    if class_name.value.casefold() != "edit" or not user32.GetWindowLongW(hwnd, GWL_STYLE) & ES_MULTILINE:
+        return None
+    wparam = (EN_CHANGE << 16) | (user32.GetDlgCtrlID(hwnd) & 0xFFFF)
+    parent = user32.GetParent(hwnd)
+    return bool(user32.SendMessageTimeoutW(parent, WM_COMMAND, wparam, hwnd, SMTO_ABORTIFHUNG, NOTIFY_TIMEOUT_MS, None))
 
 
 _P = auto.PropertyId
@@ -457,6 +486,7 @@ class Worker:
         available = self._actions(control)
         undo: dict[str, Any] | None = None
         changed: bool | None = None
+        notified: bool | None = None
 
         if action == "auto":
             action = next((a for a in ("invoke", "toggle", "select", "expand") if a in available), "click")
@@ -490,6 +520,7 @@ class Worker:
             if not self._prop(control, "IsPasswordProperty"):
                 undo = {"action": "set_value", "element_id": element_id, "text": pattern.Value or ""}
             pattern.SetValue(str(text), waitTime=0)
+            notified = notify_text_change(int(control.NativeWindowHandle or 0))
         elif action == "type":
             if text is None:
                 raise WorkerError("BAD_ARGS", "type needs text")
@@ -513,6 +544,8 @@ class Worker:
         result: dict[str, Any] = {"action": action, "rung": rung, "element_id": element_id}
         if changed is not None:
             result["changed"] = changed  # False: it was already in that state
+        if notified is False:
+            result["warning"] = "the text was set, but the app did not respond to the change notification"
         if undo:
             result["undo"] = undo
         try:

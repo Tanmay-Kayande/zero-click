@@ -34,7 +34,7 @@ control layer exposed as a local MCP server (day 1), plus local push-to-talk voi
 
 ```powershell
 uv sync
-uv run pytest            # 258 unit/agent tests, no desktop needed
+uv run pytest            # 261 unit/agent tests, no desktop needed
 uv run python scripts/smoke.py   # live run: Calculator, a new Notepad tab, Explorer, VS Code
 ```
 
